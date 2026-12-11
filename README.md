@@ -95,10 +95,20 @@ Tracking: AWAI-3335.
 ## Dev
 
 ```bash
-npm test           # portable suite on kbb, then the compiled Worker: node test runner + HTTP surface (worker_http_test.cljk)
+pnpm test           # portable suite on kbb, then the compiled Worker: node test runner + HTTP surface (worker_http_test.cljk)
 kbb -M:lint
-npm run build      # scripts/cljk-mirror.cljk -> .cljk-build/, then shadow-cljs release worker -> dist/worker.js
-npm run deploy     # wrangler deploy -> https://ads.x402.nexus
+pnpm run build      # scripts/cljk-mirror.cljk -> .cljk-build/, then shadow-cljs release worker -> dist/worker.js
+pnpm run deploy     # wrangler deploy -> https://ads.x402.nexus
+```
+
+## Palantir OSDK & Zero-`.sh` Governance (`pnpm@10.17.1`, Node 24)
+
+Root operations and governance verification run via `pnpm@10.17.1` on Node `>=24.0.0` with zero `.sh` or `.mjs` scripts (the Murakumo growth cron script is executable TypeScript at `hermes/profiles/murakumo-adnetwork/scripts/mithril_growth_tick.mts`).
+
+```bash
+pnpm run osdk:generate  # compile osdk/ontology.mts via @osdk/maker & generate deterministic @osdk/generator SDK
+pnpm run osdk:cli       # inspect OSDK ontology, hygiene, and static campaigns/catalog SHA-256 parity
+pnpm run check:osdk     # hygiene + deterministic SDK check + typecheck + VALIDATE_ONLY + OSDK & cron tests
 ```
 
 Sources are `.cljk` (ADR-2609111500); shadow-cljs reads the git-ignored mirror

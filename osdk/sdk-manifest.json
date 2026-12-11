@@ -1,0 +1,83 @@
+{
+  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-adserver",
+  "ontologyApiName": "app-itonami-adserver",
+  "sdkTreeSha256": "525bdfad9e7f16b16767a4cbf1f430829ef447bcb6735282c7edae6234166392",
+  "sdkSha256": "c49a1bd2a55d245bd20ffb4dc27768017115bfa335f3545e5e7284b38ea8440f",
+  "fileCount": 18,
+  "ontologyJsonSha256": "8a2e8f6ae925ab0e0cc0625d868134127f965be0443ddf9a421f6b2e6f30dd61",
+  "ontologyMetadataSha256": "842d37bf0c6736696625c13808513a857f6bb712cff1ba73839c967bdfe3e255",
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0ddfb0968bd57fd66c3f43edefe46862c848ddc42b65ea22e96fc226c145bc51"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5754ef0086b99ebc2c379ebd8f3dbac060c38428fb89d71f07903cb43f7e0040"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "54faaeb008223ff410f89b75e2ad09a004080f6a9a699344478b77b729d6746f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGrowthObservation.ts",
+      "sha256": "6d5bd8322b856e059631a08df1ebb3a8c297ac51d3385806536104814c6399c4"
+    },
+    {
+      "path": "sdk/ontology/actions/recordVerificationRun.ts",
+      "sha256": "c4569d8feafb407137904c2d7a143a30bea874c6e7a8ac758c32c45e15abc177"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCampaignRegistry.ts",
+      "sha256": "34d9cc20ee7e620b1457b920ea13df0598a9b3df5eb962a41316d8ca115982ad"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCatalogSnapshot.ts",
+      "sha256": "ab2f74a99702936aa2bb6b553782da88bc6faa0dd2d2849f58d776355f6e0a81"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPlacementPolicy.ts",
+      "sha256": "0136077a4aeacadd02e6a670e1b6e65d363e4bc77e29af91f48e88122ce1a3af"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "67bdaea3b196386c3b3919564bf767369b1052d037699f2a354d06036696e578"
+    },
+    {
+      "path": "sdk/ontology/interfaces/AdServerGovernedArtifact.ts",
+      "sha256": "007d873214530bdf9782b83aecc7dff4662bbd90e2215fac99acaea7669e2555"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b59e473ef67effd9a553b2c8c20aef3ecda94a9dc72a16f34447b2445b4a68c6"
+    },
+    {
+      "path": "sdk/ontology/objects/AdCampaignRegistry.ts",
+      "sha256": "18ccd7de2af8bf3baf02095e888cee46237ea85e2d10f5316094017b4819d4a8"
+    },
+    {
+      "path": "sdk/ontology/objects/AdCatalogSnapshot.ts",
+      "sha256": "04e0a7b2426dbd3a108e4d9861383cbf5c961834cbd8d9ea23565a788d81df7c"
+    },
+    {
+      "path": "sdk/ontology/objects/AdPlacementPolicy.ts",
+      "sha256": "84c1541cf4a4603d3018fc61573b0ee64a0ad6274327f91bca47fb00cdd3053f"
+    },
+    {
+      "path": "sdk/ontology/objects/GrowthEvidenceObservation.ts",
+      "sha256": "5e5b307b8082ecb9eab6a4e53dd2692e160a5c2fdb5047630a0911e1233de304"
+    },
+    {
+      "path": "sdk/ontology/objects/VerificationRun.ts",
+      "sha256": "6747b88ce6b159eee99711540e53a0ccec5296ff044cdd76bbd5dbebf1074778"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

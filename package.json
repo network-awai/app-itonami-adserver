@@ -1,8 +1,39 @@
-{ "name": "adserver", "private": true, "type": "module",
+{
+  "name": "adserver",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "description": "First-party ad-server Worker (kotoba-lang/adnet core) — advertisers bill in USDC via x402.",
-  "scripts": { "cljk": "kbb --backend sci scripts/cljk-mirror.cljk",
-               "embed": "python3 scripts/embed_static_json.py",
-               "build": "npm run embed && npm run cljk && kbb -M:cljs:mirror -m shadow.cljs.devtools.cli release worker",
-               "test": "kbb --backend sci --classpath src:test test/run_portable.cljk && npm run cljk && kbb -M:cljs:mirror -m shadow.cljs.devtools.cli compile test && node dist/test/test.cjs && kbb --backend sci test/worker_http_test.cljk",
-               "deploy": "npm run build && wrangler deploy" },
-  "devDependencies": { "shadow-cljs": "2.28.20", "wrangler": "^4" } }
+  "scripts": {
+    "cljk": "kbb --backend sci scripts/cljk-mirror.cljk",
+    "embed": "python3 scripts/embed_static_json.py",
+    "build": "pnpm run embed && pnpm run cljk && kbb -M:cljs:mirror -m shadow.cljs.devtools.cli release worker",
+    "test": "kbb --backend sci --classpath src:test test/run_portable.cljk && pnpm run cljk && kbb -M:cljs:mirror -m shadow.cljs.devtools.cli compile test && node dist/test/test.cjs && kbb --backend sci test/worker_http_test.cljk",
+    "deploy": "pnpm run build && wrangler deploy",
+    "hygiene": "node scripts/check-hygiene.mts",
+    "osdk:build-sdk": "tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/sdk/dist osdk/sdk/index.ts",
+    "osdk:generate": "node osdk/generate-sdk.mts --write && pnpm run osdk:build-sdk",
+    "osdk:verify-sdk": "node osdk/generate-sdk.mts",
+    "osdk:cli": "pnpm run osdk:build-sdk && node osdk/cli.mts",
+    "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/osdk.test.mts",
+    "test:mithril-tick": "node --test test/mithril-growth-tick.test.mts",
+    "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
+    "check:osdk": "pnpm run hygiene && pnpm run osdk:verify-sdk && pnpm run typecheck && node osdk/cli.mts validate && pnpm run osdk:test && pnpm run test:mithril-tick"
+  },
+  "dependencies": {
+    "@osdk/api": "2.95.0",
+    "@osdk/client": "2.95.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.95.0",
+    "@osdk/generator-converters.ontologyir": "2.95.0",
+    "@osdk/maker": "0.94.0",
+    "@types/node": "24.13.2",
+    "shadow-cljs": "2.28.20",
+    "typescript": "5.9.3",
+    "wrangler": "^4"
+  }
+}

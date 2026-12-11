@@ -44,7 +44,7 @@
         "minutes": 360,
         "display": "every 360m"
       },
-      "script": "mithril_growth_tick.sh",
+      "script": "mithril_growth_tick.mts",
       "skill": null,
       "skills": [],
       "workdir": null
