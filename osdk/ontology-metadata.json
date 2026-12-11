@@ -1,0 +1,2399 @@
+{
+  "interfaceTypes": {
+    "AdServerGovernedArtifact": {
+      "apiName": "AdServerGovernedArtifact",
+      "rid": "ri.interface.AdServerGovernedArtifact",
+      "properties": {
+        "validationDigest": {
+          "rid": "ri.interface.AdServerGovernedArtifact.validationDigest",
+          "apiName": "validationDigest",
+          "displayName": "Validation Digest",
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "rid": "ri.interface.AdServerGovernedArtifact.executionMode",
+          "apiName": "executionMode",
+          "displayName": "Execution Mode",
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "rid": "ri.interface.AdServerGovernedArtifact.egressPermitted",
+          "apiName": "egressPermitted",
+          "displayName": "Egress Permitted",
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+          "dataType": {
+            "type": "boolean"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "rid": "ri.interface.AdServerGovernedArtifact.status",
+          "apiName": "status",
+          "displayName": "Governance Status",
+          "description": "Fail-closed OSDK governance status.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "allProperties": {
+        "validationDigest": {
+          "rid": "ri.interface.AdServerGovernedArtifact.validationDigest",
+          "apiName": "validationDigest",
+          "displayName": "Validation Digest",
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "rid": "ri.interface.AdServerGovernedArtifact.executionMode",
+          "apiName": "executionMode",
+          "displayName": "Execution Mode",
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "rid": "ri.interface.AdServerGovernedArtifact.egressPermitted",
+          "apiName": "egressPermitted",
+          "displayName": "Egress Permitted",
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+          "dataType": {
+            "type": "boolean"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "rid": "ri.interface.AdServerGovernedArtifact.status",
+          "apiName": "status",
+          "displayName": "Governance Status",
+          "description": "Fail-closed OSDK governance status.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "allPropertiesV2": {},
+      "extendsInterfaces": [],
+      "allExtendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "displayName": "AdServer Governed Artifact",
+      "description": "Common interface for app-itonami-adserver entities governed under Green-Cross (ADR-2608130100), Credential Cards (ADR-0093), static SHA-256 digest parity, and evidence-floor enforcement.",
+      "links": {},
+      "allLinks": {}
+    }
+  },
+  "sharedPropertyTypes": {
+    "validationDigest": {
+      "rid": "ri.spt.validationDigest",
+      "apiName": "validationDigest",
+      "displayName": "Validation Digest",
+      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "dataType": {
+        "type": "string"
+      },
+      "typeClasses": []
+    },
+    "executionMode": {
+      "rid": "ri.spt.executionMode",
+      "apiName": "executionMode",
+      "displayName": "Execution Mode",
+      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+      "dataType": {
+        "type": "string"
+      },
+      "typeClasses": []
+    },
+    "egressPermitted": {
+      "rid": "ri.spt.egressPermitted",
+      "apiName": "egressPermitted",
+      "displayName": "Egress Permitted",
+      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+      "dataType": {
+        "type": "boolean"
+      },
+      "typeClasses": []
+    },
+    "status": {
+      "rid": "ri.spt.status",
+      "apiName": "status",
+      "displayName": "Governance Status",
+      "description": "Fail-closed OSDK governance status.",
+      "dataType": {
+        "type": "string"
+      },
+      "typeClasses": []
+    }
+  },
+  "objectTypes": {
+    "AdCampaignRegistry": {
+      "objectType": {
+        "apiName": "AdCampaignRegistry",
+        "description": "Verified static campaign registry derived from wrangler.jsonc CAMPAIGNS_JSON and public/campaigns.json with SHA-256 sidecar parity.",
+        "displayName": "Ad Campaign Registry",
+        "pluralDisplayName": "",
+        "primaryKey": "registryId",
+        "titleProperty": "schemaVersion",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "registryId": {
+            "displayName": "RegistryId",
+            "rid": "ri.AdCampaignRegistry.registryId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "schemaVersion": {
+            "displayName": "SchemaVersion",
+            "rid": "ri.AdCampaignRegistry.schemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourceFile": {
+            "displayName": "SourceFile",
+            "rid": "ri.AdCampaignRegistry.sourceFile",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourceVar": {
+            "displayName": "SourceVar",
+            "rid": "ri.AdCampaignRegistry.sourceVar",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "inputsSha256": {
+            "displayName": "InputsSha256",
+            "rid": "ri.AdCampaignRegistry.inputsSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "campaignsSha256": {
+            "displayName": "CampaignsSha256",
+            "rid": "ri.AdCampaignRegistry.campaignsSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sidecarSha256": {
+            "displayName": "SidecarSha256",
+            "rid": "ri.AdCampaignRegistry.sidecarSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "campaignCount": {
+            "displayName": "CampaignCount",
+            "rid": "ri.AdCampaignRegistry.campaignCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "withheldCount": {
+            "displayName": "WithheldCount",
+            "rid": "ri.AdCampaignRegistry.withheldCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "generatedAt": {
+            "displayName": "GeneratedAt",
+            "rid": "ri.AdCampaignRegistry.generatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.AdCampaignRegistry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.AdCampaignRegistry.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.AdCampaignRegistry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.AdCampaignRegistry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.AdCampaignRegistry.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.AdCampaignRegistry.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.AdCampaignRegistry",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AdServerGovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.AdCampaignRegistry.registry-catalog-snapshots.AdCatalogSnapshot",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "catalogSnapshots",
+          "displayName": "Ad Catalog Snapshot",
+          "objectTypeApiName": "AdCatalogSnapshot"
+        },
+        {
+          "linkTypeRid": "ri.AdCampaignRegistry.registry-placement-policies.AdPlacementPolicy",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "placementPolicies",
+          "displayName": "Ad Placement Policy",
+          "objectTypeApiName": "AdPlacementPolicy"
+        },
+        {
+          "linkTypeRid": "ri.AdCampaignRegistry.registry-verification-runs.VerificationRun",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "verificationRuns",
+          "displayName": "Verification Run",
+          "objectTypeApiName": "VerificationRun"
+        }
+      ]
+    },
+    "AdCatalogSnapshot": {
+      "objectType": {
+        "apiName": "AdCatalogSnapshot",
+        "description": "Verified static catalog snapshot derived from public/catalog.json and public/catalog.json.sha256, linked to its parent AdCampaignRegistry.",
+        "displayName": "Ad Catalog Snapshot",
+        "pluralDisplayName": "",
+        "primaryKey": "snapshotId",
+        "titleProperty": "schemaVersion",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "snapshotId": {
+            "displayName": "SnapshotId",
+            "rid": "ri.AdCatalogSnapshot.snapshotId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "registryId": {
+            "displayName": "RegistryId",
+            "rid": "ri.AdCatalogSnapshot.registryId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "schemaVersion": {
+            "displayName": "SchemaVersion",
+            "rid": "ri.AdCatalogSnapshot.schemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "inputsSha256": {
+            "displayName": "InputsSha256",
+            "rid": "ri.AdCatalogSnapshot.inputsSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "catalogSha256": {
+            "displayName": "CatalogSha256",
+            "rid": "ri.AdCatalogSnapshot.catalogSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sidecarSha256": {
+            "displayName": "SidecarSha256",
+            "rid": "ri.AdCatalogSnapshot.sidecarSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "campaignCount": {
+            "displayName": "CampaignCount",
+            "rid": "ri.AdCatalogSnapshot.campaignCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "slotCount": {
+            "displayName": "SlotCount",
+            "rid": "ri.AdCatalogSnapshot.slotCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "billingRail": {
+            "displayName": "BillingRail",
+            "rid": "ri.AdCatalogSnapshot.billingRail",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "generatedAt": {
+            "displayName": "GeneratedAt",
+            "rid": "ri.AdCatalogSnapshot.generatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.AdCatalogSnapshot.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.AdCatalogSnapshot.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.AdCatalogSnapshot.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.AdCatalogSnapshot.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.AdCatalogSnapshot.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.AdCatalogSnapshot.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.AdCatalogSnapshot",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AdServerGovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.AdCampaignRegistry.registry-catalog-snapshots.AdCatalogSnapshot",
+          "status": "ACTIVE",
+          "apiName": "campaignRegistry",
+          "displayName": "Ad Campaign Registry",
+          "objectTypeApiName": "AdCampaignRegistry",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "registryId"
+        }
+      ]
+    },
+    "AdPlacementPolicy": {
+      "objectType": {
+        "apiName": "AdPlacementPolicy",
+        "description": "Governed placement policy for first-party ad slots, tier constraints, billing rail, and Hermes profile runtime binding.",
+        "displayName": "Ad Placement Policy",
+        "pluralDisplayName": "",
+        "primaryKey": "policyId",
+        "titleProperty": "slotName",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "policyId": {
+            "displayName": "PolicyId",
+            "rid": "ri.AdPlacementPolicy.policyId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "registryId": {
+            "displayName": "RegistryId",
+            "rid": "ri.AdPlacementPolicy.registryId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "slotName": {
+            "displayName": "SlotName",
+            "rid": "ri.AdPlacementPolicy.slotName",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "tier": {
+            "displayName": "Tier",
+            "rid": "ri.AdPlacementPolicy.tier",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "billingRail": {
+            "displayName": "BillingRail",
+            "rid": "ri.AdPlacementPolicy.billingRail",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "houseFallbackEnabled": {
+            "displayName": "HouseFallbackEnabled",
+            "rid": "ri.AdPlacementPolicy.houseFallbackEnabled",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "profileId": {
+            "displayName": "ProfileId",
+            "rid": "ri.AdPlacementPolicy.profileId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "profileSchemaVersion": {
+            "displayName": "ProfileSchemaVersion",
+            "rid": "ri.AdPlacementPolicy.profileSchemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cronScriptName": {
+            "displayName": "CronScriptName",
+            "rid": "ri.AdPlacementPolicy.cronScriptName",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.AdPlacementPolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.AdPlacementPolicy.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.AdPlacementPolicy.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.AdPlacementPolicy.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.AdPlacementPolicy.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.AdPlacementPolicy.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.AdPlacementPolicy",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AdServerGovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.AdCampaignRegistry.registry-placement-policies.AdPlacementPolicy",
+          "status": "ACTIVE",
+          "apiName": "campaignRegistry",
+          "displayName": "Ad Campaign Registry",
+          "objectTypeApiName": "AdCampaignRegistry",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "registryId"
+        },
+        {
+          "linkTypeRid": "ri.AdPlacementPolicy.policy-growth-observations.GrowthEvidenceObservation",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "growthObservations",
+          "displayName": "Growth Evidence Observation",
+          "objectTypeApiName": "GrowthEvidenceObservation"
+        }
+      ]
+    },
+    "GrowthEvidenceObservation": {
+      "objectType": {
+        "apiName": "GrowthEvidenceObservation",
+        "description": "Murakumo ad-network growth evidence probe observation enforcing MEASURE evidence floor (>=1 row) and unmeasured=null discipline.",
+        "displayName": "Growth Evidence Observation",
+        "pluralDisplayName": "",
+        "primaryKey": "observationId",
+        "titleProperty": "summary",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "observationId": {
+            "displayName": "ObservationId",
+            "rid": "ri.GrowthEvidenceObservation.observationId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "policyId": {
+            "displayName": "PolicyId",
+            "rid": "ri.GrowthEvidenceObservation.policyId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "summary": {
+            "displayName": "Summary",
+            "rid": "ri.GrowthEvidenceObservation.summary",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "evidenceStatus": {
+            "displayName": "EvidenceStatus",
+            "rid": "ri.GrowthEvidenceObservation.evidenceStatus",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "measureRowCount": {
+            "displayName": "MeasureRowCount",
+            "rid": "ri.GrowthEvidenceObservation.measureRowCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "advertiserLeads": {
+            "displayName": "AdvertiserLeads",
+            "rid": "ri.GrowthEvidenceObservation.advertiserLeads",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "unmeasuredNullVerified": {
+            "displayName": "UnmeasuredNullVerified",
+            "rid": "ri.GrowthEvidenceObservation.unmeasuredNullVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "evidenceFloorPassed": {
+            "displayName": "EvidenceFloorPassed",
+            "rid": "ri.GrowthEvidenceObservation.evidenceFloorPassed",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "measuredAt": {
+            "displayName": "MeasuredAt",
+            "rid": "ri.GrowthEvidenceObservation.measuredAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.GrowthEvidenceObservation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.GrowthEvidenceObservation.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.GrowthEvidenceObservation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.GrowthEvidenceObservation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.GrowthEvidenceObservation.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recordedAt": {
+            "displayName": "RecordedAt",
+            "rid": "ri.GrowthEvidenceObservation.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.GrowthEvidenceObservation",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AdServerGovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.AdPlacementPolicy.policy-growth-observations.GrowthEvidenceObservation",
+          "status": "ACTIVE",
+          "apiName": "placementPolicy",
+          "displayName": "Ad Placement Policy",
+          "objectTypeApiName": "AdPlacementPolicy",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "policyId"
+        }
+      ]
+    },
+    "VerificationRun": {
+      "objectType": {
+        "apiName": "VerificationRun",
+        "description": "Headless verification receipt across 21mbp (local-node24) and Awai VM (awai-vm-linux) recording SDK tree SHA-256 determinism, digest parity, and zero .sh/.mjs hygiene.",
+        "displayName": "Verification Run",
+        "pluralDisplayName": "",
+        "primaryKey": "runId",
+        "titleProperty": "executionPlane",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "runId": {
+            "displayName": "RunId",
+            "rid": "ri.VerificationRun.runId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "registryId": {
+            "displayName": "RegistryId",
+            "rid": "ri.VerificationRun.registryId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "executionPlane": {
+            "displayName": "ExecutionPlane",
+            "rid": "ri.VerificationRun.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sdkTreeSha256": {
+            "displayName": "SdkTreeSha256",
+            "rid": "ri.VerificationRun.sdkTreeSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sdkSha256": {
+            "displayName": "SdkSha256",
+            "rid": "ri.VerificationRun.sdkSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "shellScriptCount": {
+            "displayName": "ShellScriptCount",
+            "rid": "ri.VerificationRun.shellScriptCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "mjsFileCount": {
+            "displayName": "MjsFileCount",
+            "rid": "ri.VerificationRun.mjsFileCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "hygieneClean": {
+            "displayName": "HygieneClean",
+            "rid": "ri.VerificationRun.hygieneClean",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "staticDigestsMatch": {
+            "displayName": "StaticDigestsMatch",
+            "rid": "ri.VerificationRun.staticDigestsMatch",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.VerificationRun.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.VerificationRun.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.VerificationRun.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.VerificationRun.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.VerificationRun.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.VerificationRun.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.VerificationRun",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "AdServerGovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.AdCampaignRegistry.registry-verification-runs.VerificationRun",
+          "status": "ACTIVE",
+          "apiName": "campaignRegistry",
+          "displayName": "Ad Campaign Registry",
+          "objectTypeApiName": "AdCampaignRegistry",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "registryId"
+        }
+      ]
+    }
+  },
+  "queryTypes": {},
+  "actionTypes": {
+    "register-campaign-registry": {
+      "rid": "ri.action.register-campaign-registry",
+      "apiName": "register-campaign-registry",
+      "displayName": "Register Campaign Registry",
+      "description": "Verify and register public/campaigns.json and its SHA-256 sidecar digest under ADR-2608130100 & ADR-0093.",
+      "parameters": {
+        "registryId": {
+          "displayName": "RegistryId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "schemaVersion": {
+          "displayName": "SchemaVersion",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sourceFile": {
+          "displayName": "SourceFile",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sourceVar": {
+          "displayName": "SourceVar",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "inputsSha256": {
+          "displayName": "InputsSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "campaignsSha256": {
+          "displayName": "CampaignsSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sidecarSha256": {
+          "displayName": "SidecarSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "campaignCount": {
+          "displayName": "CampaignCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "withheldCount": {
+          "displayName": "WithheldCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "generatedAt": {
+          "displayName": "GeneratedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "AdCampaignRegistry"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "register-catalog-snapshot": {
+      "rid": "ri.action.register-catalog-snapshot",
+      "apiName": "register-catalog-snapshot",
+      "displayName": "Register Catalog Snapshot",
+      "description": "Verify and register public/catalog.json and its SHA-256 sidecar digest linked to an AdCampaignRegistry.",
+      "parameters": {
+        "snapshotId": {
+          "displayName": "SnapshotId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "registryId": {
+          "displayName": "RegistryId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "schemaVersion": {
+          "displayName": "SchemaVersion",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "inputsSha256": {
+          "displayName": "InputsSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "catalogSha256": {
+          "displayName": "CatalogSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sidecarSha256": {
+          "displayName": "SidecarSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "campaignCount": {
+          "displayName": "CampaignCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "slotCount": {
+          "displayName": "SlotCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "billingRail": {
+          "displayName": "BillingRail",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "usdc-base-x402",
+                    "value": "usdc-base-x402"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "generatedAt": {
+          "displayName": "GeneratedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "AdCatalogSnapshot"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "register-placement-policy": {
+      "rid": "ri.action.register-placement-policy",
+      "apiName": "register-placement-policy",
+      "displayName": "Register Placement Policy",
+      "description": "Register a placement policy governing a first-party ad slot and its zero-.sh Hermes cron binding.",
+      "parameters": {
+        "policyId": {
+          "displayName": "PolicyId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "registryId": {
+          "displayName": "RegistryId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "slotName": {
+          "displayName": "SlotName",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "tier": {
+          "displayName": "Tier",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "general",
+                    "value": "general"
+                  },
+                  {
+                    "displayName": "adult",
+                    "value": "adult"
+                  },
+                  {
+                    "displayName": "house-only",
+                    "value": "house-only"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "billingRail": {
+          "displayName": "BillingRail",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "usdc-base-x402",
+                    "value": "usdc-base-x402"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "houseFallbackEnabled": {
+          "displayName": "HouseFallbackEnabled",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "profileId": {
+          "displayName": "ProfileId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "profileSchemaVersion": {
+          "displayName": "ProfileSchemaVersion",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "cronScriptName": {
+          "displayName": "CronScriptName",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "AdPlacementPolicy"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-growth-observation": {
+      "rid": "ri.action.record-growth-observation",
+      "apiName": "record-growth-observation",
+      "displayName": "Record Growth Observation",
+      "description": "Record a Murakumo growth evidence observation after enforcing the MEASURE>=1 evidence floor and unmeasured=null discipline.",
+      "parameters": {
+        "observationId": {
+          "displayName": "ObservationId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "policyId": {
+          "displayName": "PolicyId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "summary": {
+          "displayName": "Summary",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "evidenceStatus": {
+          "displayName": "EvidenceStatus",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "measured",
+                    "value": "measured"
+                  },
+                  {
+                    "displayName": "refused-observer-failed",
+                    "value": "refused-observer-failed"
+                  },
+                  {
+                    "displayName": "refused-evidence-floor",
+                    "value": "refused-evidence-floor"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "measureRowCount": {
+          "displayName": "MeasureRowCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "advertiserLeads": {
+          "displayName": "AdvertiserLeads",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "unmeasuredNullVerified": {
+          "displayName": "UnmeasuredNullVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "evidenceFloorPassed": {
+          "displayName": "EvidenceFloorPassed",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "measuredAt": {
+          "displayName": "MeasuredAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "recordedAt": {
+          "displayName": "RecordedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "GrowthEvidenceObservation"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-verification-run": {
+      "rid": "ri.action.record-verification-run",
+      "apiName": "record-verification-run",
+      "displayName": "Record Verification Run",
+      "description": "Record a headless local-node24 or awai-vm-linux verification run with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.",
+      "parameters": {
+        "runId": {
+          "displayName": "RunId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "registryId": {
+          "displayName": "RegistryId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "executionPlane": {
+          "displayName": "ExecutionPlane",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "local-node24",
+                    "value": "local-node24"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sdkTreeSha256": {
+          "displayName": "SdkTreeSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sdkSha256": {
+          "displayName": "SdkSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "shellScriptCount": {
+          "displayName": "ShellScriptCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "mjsFileCount": {
+          "displayName": "MjsFileCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "hygieneClean": {
+          "displayName": "HygieneClean",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "staticDigestsMatch": {
+          "displayName": "StaticDigestsMatch",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "VerificationRun"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "ontology": {
+    "apiName": "app-itonami-adserver",
+    "rid": "ri.ontology.itonami.ontology.app-itonami-adserver",
+    "displayName": "Awai Itonami AdServer Campaign Registry, Catalog & Growth Evidence Ontology",
+    "description": "Palantir Foundry OSDK ontology for network-awai/app-itonami-adserver: static campaigns/catalog SHA-256 sidecar parity, first-party placement policies, Murakumo growth evidence floor enforcement, and headless local/Awai-VM verification runs under ADR-2608130100 & ADR-0093."
+  },
+  "valueTypes": {}
+}

@@ -6,3 +6,6 @@
 # scripts/cljk-mirror.cljk writes it; shadow-cljs cannot resolve .cljk
 .cljk-build/
 .nbb/
+.agent-output/
+osdk/sdk/dist/
+*.tmp
