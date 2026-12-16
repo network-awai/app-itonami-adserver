@@ -1,0 +1,378 @@
+; Markdown Documentation OaC Manifest for network-awai/app-itonami-adserver
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.itonamiadserver.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-itonami-adserver")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 61)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6484)
+    (:md/sha256 "2abd2a32a70553d0972cdfa301307079613bc5acb8ef34e4824f005a9948ecd8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "awai-app-scout/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1129)
+    (:md/sha256 "414d792d017740d9f471da2e8443ad78369428689090b3e37d9746112e620c42"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "awai-app-scout/README.md")
+    (:md/role :readme)
+    (:md/bytes 1563)
+    (:md/sha256 "4c8005e2a508429b080d0a3bdea2f9399c775e37ce695193583b36225f70fe55"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "awai-app-scout/docs/verification.md")
+    (:md/role :doc)
+    (:md/bytes 3180)
+    (:md/sha256 "b40e21556d4c9c48c1e16de792b263164ce79807f396a3a1079a01132072473f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "awai-app/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1805)
+    (:md/sha256 "04f6e4d34a1d1fd710c70ba9f69826499ff96f261764a2d1715fd766ecacf199"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "awai-app/README.md")
+    (:md/role :readme)
+    (:md/bytes 5463)
+    (:md/sha256 "546aa020ea919341ab3ee5834a7f8938700b9cda4a9a83e1a91a8bd6cb46a327"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "awai-app/docs/verification.md")
+    (:md/role :doc)
+    (:md/bytes 6446)
+    (:md/sha256 "d4403c63a8f436988f748aa4f89bcc352367df53936d2d7a2896018f73404c9c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/awai-331-media-ledger.md")
+    (:md/role :doc)
+    (:md/bytes 4488)
+    (:md/sha256 "8cea5bb79bd888200d0debedb0479458be8550c4d91abd247400a59b1e71abf0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/evidence/awai-3430-16kb-insets-20261118/README.md")
+    (:md/role :readme)
+    (:md/bytes 2346)
+    (:md/sha256 "e00b81c997f8162a52e86c2b8b9dcf86c098dd9bbccb57bf21afae7e2c509b52"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/worker-inventory.md")
+    (:md/role :doc)
+    (:md/bytes 8065)
+    (:md/sha256 "e7394380c52f86a6c562777a3d0db99451113d5b77fe7b0bf6cb09240547d27e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 2341)
+    (:md/sha256 "932f298d78fe507932566d63c236ebaf482139fc9b73efd95315b8b621d58b1b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "hermes/profiles/adnetwork-scout/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 3127)
+    (:md/sha256 "fdf976465a0bfba8fa68c561c8097f5ea0587dacad16233ac64b6fe9b3fd4379"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "hermes/profiles/adnetwork-scout/skills/awai-state-store-policy/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 21672)
+    (:md/sha256 "81f7b4ccf59a0a0bdb6138bbacf50df1ec233ce579a8666e29f394aa980336a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "hermes/profiles/adnetwork-scout/skills/git-cleanup-conflict/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 12733)
+    (:md/sha256 "5656e07fde544ed0d7329074e91d47a9b729648e7c3c31ccceb48496656153a4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "hermes/profiles/adnetwork-scout/skills/git-cleanup-conflict/references/landed-judgment.md")
+    (:md/role :doc)
+    (:md/bytes 2215)
+    (:md/sha256 "51a2ca31e833f02bc50fe12726673352bb87af492e176f991eed984f6967fad1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "hermes/profiles/adnetwork-scout/skills/git-cleanup-conflict/references/runtime-dir-retirement.md")
+    (:md/role :doc)
+    (:md/bytes 1900)
+    (:md/sha256 "a12dbbd11db4f9efe87eb90847548dc667e60a25b3cfe645931d9d399dbc0052"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "hermes/profiles/adnetwork-scout/skills/git-operations/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 49597)
+    (:md/sha256 "489542a8641765cbe4cb8931bfd2e1061b452de15e2947377133f6abf50c16ad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "hermes/profiles/adnetwork-scout/skills/git-operations/references/tick-notes.md")
+    (:md/role :doc)
+    (:md/bytes 4697)
+    (:md/sha256 "899694e72a99bfec8c3d901e1d9ffe9c396f78113dc3ece45be6c9a8d0f120f7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hermes-fleet-cron-health/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 15615)
+    (:md/sha256 "b79e21c966adfb41b3c203540defbc7c43e1cd78e4568137db59b16cd5b45f1f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hermes-fleet-cron-health/references/error-classification.md")
+    (:md/role :doc)
+    (:md/bytes 8126)
+    (:md/sha256 "b4b09941e5e45c6dc92e6ca37157e2a50563e0c36293669d303ff49272a617b5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hyakka-sitelink-scout/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 98796)
+    (:md/sha256 "985224953a7821236c4ab00076d2b61e62b17873695708b721212de7c6f9be16"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hyakka-sitelink-scout/hyakka-ontology-scout/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 15134)
+    (:md/sha256 "828a9fb51b725dff6c899b44c4ff3910fa64cf8f0c74414cf5d1085a3cf28456"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hyakka-sitelink-scout/hyakka-source-scout/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 100439)
+    (:md/sha256 "22318e3d73b5ea38ddc57f2f623aeec7edf16350ca499930a2c4f1b4624d4f47"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hyakka-sitelink-scout/hyakka-source-scout/references/run-records.md")
+    (:md/role :doc)
+    (:md/bytes 3099)
+    (:md/sha256 "f9e448c64fff3d92a8310003ee453460430d9da51a102e5d67fc1ca2d6142b08"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hyakka-sitelink-scout/hyakka-wikidata-class-scout/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 37036)
+    (:md/sha256 "b0ef51960efb612c38999ddc0f7b70ddd84e867c4a05937c188239d2a9513817"))
+
+  (instance :gov/DocumentationArtifact :md/doc-26
+    (:md/path "hermes/profiles/adnetwork-scout/skills/hyakka-sitelink-scout/references/run-addenda.md")
+    (:md/role :doc)
+    (:md/bytes 68600)
+    (:md/sha256 "45d9484463eb7a1b5ca52657893ffc4ada3de38bb0c591f8a5c946e747bf2135"))
+
+  (instance :gov/DocumentationArtifact :md/doc-27
+    (:md/path "hermes/profiles/adnetwork-scout/skills/itonami-business-bots/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 19574)
+    (:md/sha256 "4dd5f8d222468bb57f2494c6d4ba2a295f4c5fbcc8ad2c8d3341591770562733"))
+
+  (instance :gov/DocumentationArtifact :md/doc-28
+    (:md/path "hermes/profiles/adnetwork-scout/skills/itonami-business-bots/references/biscuit-authority-map.md")
+    (:md/role :doc)
+    (:md/bytes 4681)
+    (:md/sha256 "6eb8c8663e1b87f343bec72d2a4afa1b6aff17914ccec54cb3f02308424268e5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-29
+    (:md/path "hermes/profiles/adnetwork-scout/skills/itonami-business-bots/references/biscuit-mro-operator.md")
+    (:md/role :doc)
+    (:md/bytes 13770)
+    (:md/sha256 "f370e21511e8a610ca94f8aaf205856bcbc8d7509073fcaf2050473f24b20fc9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-30
+    (:md/path "hermes/profiles/adnetwork-scout/skills/itonami-business-bots/references/launch-contract.md")
+    (:md/role :doc)
+    (:md/bytes 9944)
+    (:md/sha256 "b7f28a042802e12d6c93bdc9014fe3b73060651deaaa92b80f324aeb37f9baad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-31
+    (:md/path "hermes/profiles/adnetwork-scout/skills/itonami-business-bots/references/worker-build-deploy.md")
+    (:md/role :doc)
+    (:md/bytes 5433)
+    (:md/sha256 "fc2da54ecf0fd88a3a77c2911e0e4092373817e5577cc06ced595b57ef31c8f4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-32
+    (:md/path "hermes/profiles/adnetwork-scout/skills/itonami-business-bots/references/worker-versions.md")
+    (:md/role :doc)
+    (:md/bytes 1549)
+    (:md/sha256 "d113d34e757e5d42fd50ecf09333cc498d3fcd39a5f55fc08b83e87a338f10b2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-33
+    (:md/path "hermes/profiles/adnetwork-scout/skills/itonami-business-bots/references/x402-harness.md")
+    (:md/role :doc)
+    (:md/bytes 6659)
+    (:md/sha256 "8c25de030fdcad7e36a3220794b853ccc934c6e5f5b9c7f9add7198a199e1bb1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-34
+    (:md/path "hermes/profiles/adnetwork-scout/skills/java-kotoba-migration/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 43873)
+    (:md/sha256 "d2a023da875006855a3d751d6bccbb2f8bef978b261bdc9ba854f17c234091f9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-35
+    (:md/path "hermes/profiles/adnetwork-scout/skills/java-kotoba-migration/references/kotoba-guest-porting.md")
+    (:md/role :doc)
+    (:md/bytes 9836)
+    (:md/sha256 "895f83af593f8cc24bbb606242b975b264a8a6e29e951a37463884ed49688934"))
+
+  (instance :gov/DocumentationArtifact :md/doc-36
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kbb-config-and-classpath/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 26089)
+    (:md/sha256 "4408546492b183ef3f307fa9bc98fc978d08208fcee9acf81a109417694f44a3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-37
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kbb-config-and-classpath/references/kbb-jvm-free-generator.md")
+    (:md/role :doc)
+    (:md/bytes 4645)
+    (:md/sha256 "a748e8ea440ab7215d556ec7c8352025477b05d22b1208c5166e45451cf58341"))
+
+  (instance :gov/DocumentationArtifact :md/doc-38
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kbb-test-suite-fix/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 9839)
+    (:md/sha256 "53936e0e411f63db40924dfd4fb9ad66e137168f3a859555b53dd2e300b01cd1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-39
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotoba-capability-extension/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 36096)
+    (:md/sha256 "efc0912440bca4dc888263608ced39bd09c7b9b33c65c77eafed56ededc7e46d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-40
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotoba-capability-extension/references/jvm-render-port.md")
+    (:md/role :doc)
+    (:md/bytes 13193)
+    (:md/sha256 "cde9ed93be6d6c3c7ba44e997ec91148940f4c5da4039b785fb4d821eb9e2f87"))
+
+  (instance :gov/DocumentationArtifact :md/doc-41
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotoba-capability-extension/references/kbb-fs-scan.md")
+    (:md/role :doc)
+    (:md/bytes 2933)
+    (:md/sha256 "a68c6383750d43171b8966cf4db483fdea93b7ae15b272e6bcd40a3bb3d283af"))
+
+  (instance :gov/DocumentationArtifact :md/doc-42
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotoba-capability-extension/references/org-wide-kotoba-scan.md")
+    (:md/role :doc)
+    (:md/bytes 1092)
+    (:md/sha256 "22f629fbad4fc31937bc21066612c858a91c9a4acb9d05167c450c768a93c670"))
+
+  (instance :gov/DocumentationArtifact :md/doc-43
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotoba-capability-extension/references/tee-guest-lessons.md")
+    (:md/role :doc)
+    (:md/bytes 1700)
+    (:md/sha256 "df44f57e36dfeedbb2c4d7e334cd8ebeac2d68b56e1450c38c1c8f2c28a518e6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-44
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotobase-bytes-plane/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 26685)
+    (:md/sha256 "bb4ae370c516dcbe3ed8252d6f38b1008fab77cc75b5f85ffba354d1b9ab54cb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-45
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotobase-bytes-plane/references/hostname-move.md")
+    (:md/role :doc)
+    (:md/bytes 3462)
+    (:md/sha256 "bdb81489631c9ad32edea7928d8fda73ce2674900c8e04d8f0e3089dd54f99b2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-46
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotobase-ldbc-qualification/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 4702)
+    (:md/sha256 "a74c9fe6e13c6d9dbe1b01943d185b5a31c5b66176967c1f804ea3b65a94626e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-47
+    (:md/path "hermes/profiles/adnetwork-scout/skills/kotobase-ldbc-qualification/references/status.md")
+    (:md/role :doc)
+    (:md/bytes 2522)
+    (:md/sha256 "a86a388eefc1cfac3064ae10906d9c9159278fb1cf7a3a1fc458bc23e4f8e425"))
+
+  (instance :gov/DocumentationArtifact :md/doc-48
+    (:md/path "hermes/profiles/adnetwork-scout/skills/mail-relay-inbox-observation/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 8597)
+    (:md/sha256 "9da4edac1ddf722d3a6053367eb37723d11d2f6c1bdc7aca3c3622ce97417e43"))
+
+  (instance :gov/DocumentationArtifact :md/doc-49
+    (:md/path "hermes/profiles/adnetwork-scout/skills/murakumo-confidential-inference/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 9552)
+    (:md/sha256 "f36a3e1401ed389033755206856bfc157fcf008e5239d0b758914ecd89a601ff"))
+
+  (instance :gov/DocumentationArtifact :md/doc-50
+    (:md/path "hermes/profiles/adnetwork-scout/skills/murakumo-edge-ring/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 41942)
+    (:md/sha256 "45aebdecbe5b5dd06fc904cc545fa4f1c8bccfd1bbbed90f9972ed1c5ef599ce"))
+
+  (instance :gov/DocumentationArtifact :md/doc-51
+    (:md/path "hermes/profiles/adnetwork-scout/skills/murakumo-edge-ring/references/murakumo-tiers.md")
+    (:md/role :doc)
+    (:md/bytes 20741)
+    (:md/sha256 "3c8d896b7fecfdc98a95feed175c785d5225c6f99ec574fb8f6b77ea4a234c37"))
+
+  (instance :gov/DocumentationArtifact :md/doc-52
+    (:md/path "hermes/profiles/adnetwork-scout/skills/murakumo-edge-ring/references/worktree-git-catalog.md")
+    (:md/role :doc)
+    (:md/bytes 7731)
+    (:md/sha256 "f16b16508903c4cc762f09e63e1dbae983ee10ef544f794d41282282d7235ef3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-53
+    (:md/path "hermes/profiles/adnetwork-scout/skills/nbb-to-kbb-migration/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 9032)
+    (:md/sha256 "efd5ef4d2a7f9920495c2ea772b9d4fbc6e02c88861b105c1c2bd609fbbdb9fd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-54
+    (:md/path "hermes/profiles/adnetwork-scout/skills/oppai-producer-hourly/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 4527)
+    (:md/sha256 "ca0f526dfbfdbb4e5fc6e52e7e3d7067899f2273c003bfe2924e8eff3ebf5641"))
+
+  (instance :gov/DocumentationArtifact :md/doc-55
+    (:md/path "hermes/profiles/adnetwork-scout/skills/tenken-declarative-config/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 2019)
+    (:md/sha256 "ba6337a3596d414127dcb3642c024317d38030ed7596876a8575190651ec6707"))
+
+  (instance :gov/DocumentationArtifact :md/doc-56
+    (:md/path "hermes/profiles/adnetwork-scout/skills/transport-evidence-bot/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 12217)
+    (:md/sha256 "334bf42c81a813a4794e46d1316a5649a5ecd77e5f7038213a9a24ce56fac819"))
+
+  (instance :gov/DocumentationArtifact :md/doc-57
+    (:md/path "hermes/profiles/adnetwork-scout/skills/utsushi-jvmfree-bot/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 3824)
+    (:md/sha256 "8c96bd0fb31b6dcd50ec441bdf856cbdc6b109c742e3f7cd72348c763352ed56"))
+
+  (instance :gov/DocumentationArtifact :md/doc-58
+    (:md/path "hermes/profiles/adsk/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2093)
+    (:md/sha256 "f850c3e6378ce572255dc355d4366dc5fdfcf13d4652c0c4c5eaee2bb528aa47"))
+
+  (instance :gov/DocumentationArtifact :md/doc-59
+    (:md/path "hermes/profiles/adska/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 1986)
+    (:md/sha256 "cc1f11db626813449149cc6c90c50adb79679830f539121b316bc289f35ae2f1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-60
+    (:md/path "hermes/profiles/murakumo-adnetwork/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4233)
+    (:md/sha256 "cb30875710a5e91901ca21b1cc1b93a6462609c4df2e23e6cd51096e9873fb31"))
+
+  (instance :gov/DocumentationArtifact :md/doc-61
+    (:md/path "public/adnetwork-scout/README.md")
+    (:md/role :readme)
+    (:md/bytes 7122)
+    (:md/sha256 "1691eec1ad7f78e9f3362f2974def1d249a12bdc5a2d71503c5bf177d2de2a16"))
+
+)

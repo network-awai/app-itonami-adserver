@@ -1,5 +1,6 @@
-export { recordGrowthObservation } from './actions/recordGrowthObservation.js';
-export { recordVerificationRun } from './actions/recordVerificationRun.js';
-export { registerCampaignRegistry } from './actions/registerCampaignRegistry.js';
-export { registerCatalogSnapshot } from './actions/registerCatalogSnapshot.js';
-export { registerPlacementPolicy } from './actions/registerPlacementPolicy.js';
+export { activateCampaign } from './actions/activateCampaign.js';
+export { approveCreative } from './actions/approveCreative.js';
+export { deactivatePlacementSlot } from './actions/deactivatePlacementSlot.js';
+export { pauseCampaign } from './actions/pauseCampaign.js';
+export { recordBillingEvent } from './actions/recordBillingEvent.js';
+export { verifyTopupTransaction } from './actions/verifyTopupTransaction.js';

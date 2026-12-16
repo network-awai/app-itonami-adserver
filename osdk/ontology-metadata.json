@@ -1,1440 +1,99 @@
 {
-  "interfaceTypes": {
-    "AdServerGovernedArtifact": {
-      "apiName": "AdServerGovernedArtifact",
-      "rid": "ri.interface.AdServerGovernedArtifact",
-      "properties": {
-        "validationDigest": {
-          "rid": "ri.interface.AdServerGovernedArtifact.validationDigest",
-          "apiName": "validationDigest",
-          "displayName": "Validation Digest",
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "dataType": {
-            "type": "string"
-          },
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "rid": "ri.interface.AdServerGovernedArtifact.executionMode",
-          "apiName": "executionMode",
-          "displayName": "Execution Mode",
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "dataType": {
-            "type": "string"
-          },
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "rid": "ri.interface.AdServerGovernedArtifact.egressPermitted",
-          "apiName": "egressPermitted",
-          "displayName": "Egress Permitted",
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-          "dataType": {
-            "type": "boolean"
-          },
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "rid": "ri.interface.AdServerGovernedArtifact.status",
-          "apiName": "status",
-          "displayName": "Governance Status",
-          "description": "Fail-closed OSDK governance status.",
-          "dataType": {
-            "type": "string"
-          },
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "allProperties": {
-        "validationDigest": {
-          "rid": "ri.interface.AdServerGovernedArtifact.validationDigest",
-          "apiName": "validationDigest",
-          "displayName": "Validation Digest",
-          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "dataType": {
-            "type": "string"
-          },
-          "required": false,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "rid": "ri.interface.AdServerGovernedArtifact.executionMode",
-          "apiName": "executionMode",
-          "displayName": "Execution Mode",
-          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-          "dataType": {
-            "type": "string"
-          },
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "rid": "ri.interface.AdServerGovernedArtifact.egressPermitted",
-          "apiName": "egressPermitted",
-          "displayName": "Egress Permitted",
-          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-          "dataType": {
-            "type": "boolean"
-          },
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "rid": "ri.interface.AdServerGovernedArtifact.status",
-          "apiName": "status",
-          "displayName": "Governance Status",
-          "description": "Fail-closed OSDK governance status.",
-          "dataType": {
-            "type": "string"
-          },
-          "required": false,
-          "typeClasses": []
-        }
-      },
-      "propertiesV2": {},
-      "allPropertiesV2": {},
-      "extendsInterfaces": [],
-      "allExtendsInterfaces": [],
-      "implementedByObjectTypes": [],
-      "displayName": "AdServer Governed Artifact",
-      "description": "Common interface for app-itonami-adserver entities governed under Green-Cross (ADR-2608130100), Credential Cards (ADR-0093), static SHA-256 digest parity, and evidence-floor enforcement.",
-      "links": {},
-      "allLinks": {}
-    }
-  },
-  "sharedPropertyTypes": {
-    "validationDigest": {
-      "rid": "ri.spt.validationDigest",
-      "apiName": "validationDigest",
-      "displayName": "Validation Digest",
-      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "dataType": {
-        "type": "string"
-      },
-      "typeClasses": []
-    },
-    "executionMode": {
-      "rid": "ri.spt.executionMode",
-      "apiName": "executionMode",
-      "displayName": "Execution Mode",
-      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
-      "dataType": {
-        "type": "string"
-      },
-      "typeClasses": []
-    },
-    "egressPermitted": {
-      "rid": "ri.spt.egressPermitted",
-      "apiName": "egressPermitted",
-      "displayName": "Egress Permitted",
-      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
-      "dataType": {
-        "type": "boolean"
-      },
-      "typeClasses": []
-    },
-    "status": {
-      "rid": "ri.spt.status",
-      "apiName": "status",
-      "displayName": "Governance Status",
-      "description": "Fail-closed OSDK governance status.",
-      "dataType": {
-        "type": "string"
-      },
-      "typeClasses": []
-    }
-  },
-  "objectTypes": {
-    "AdCampaignRegistry": {
-      "objectType": {
-        "apiName": "AdCampaignRegistry",
-        "description": "Verified static campaign registry derived from wrangler.jsonc CAMPAIGNS_JSON and public/campaigns.json with SHA-256 sidecar parity.",
-        "displayName": "Ad Campaign Registry",
-        "pluralDisplayName": "",
-        "primaryKey": "registryId",
-        "titleProperty": "schemaVersion",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
-        "properties": {
-          "registryId": {
-            "displayName": "RegistryId",
-            "rid": "ri.AdCampaignRegistry.registryId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "schemaVersion": {
-            "displayName": "SchemaVersion",
-            "rid": "ri.AdCampaignRegistry.schemaVersion",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "sourceFile": {
-            "displayName": "SourceFile",
-            "rid": "ri.AdCampaignRegistry.sourceFile",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "sourceVar": {
-            "displayName": "SourceVar",
-            "rid": "ri.AdCampaignRegistry.sourceVar",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "inputsSha256": {
-            "displayName": "InputsSha256",
-            "rid": "ri.AdCampaignRegistry.inputsSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "campaignsSha256": {
-            "displayName": "CampaignsSha256",
-            "rid": "ri.AdCampaignRegistry.campaignsSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "sidecarSha256": {
-            "displayName": "SidecarSha256",
-            "rid": "ri.AdCampaignRegistry.sidecarSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "campaignCount": {
-            "displayName": "CampaignCount",
-            "rid": "ri.AdCampaignRegistry.campaignCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "withheldCount": {
-            "displayName": "WithheldCount",
-            "rid": "ri.AdCampaignRegistry.withheldCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "generatedAt": {
-            "displayName": "GeneratedAt",
-            "rid": "ri.AdCampaignRegistry.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          },
-          "egressPermitted": {
-            "displayName": "EgressPermitted",
-            "rid": "ri.AdCampaignRegistry.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.AdCampaignRegistry.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.AdCampaignRegistry.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.AdCampaignRegistry.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.AdCampaignRegistry.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "verifiedAt": {
-            "displayName": "VerifiedAt",
-            "rid": "ri.AdCampaignRegistry.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          }
-        },
-        "rid": "ri.AdCampaignRegistry",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "AdServerGovernedArtifact": {
-          "properties": {},
-          "propertiesV2": {},
-          "links": {},
-          "actionTypes": {}
-        }
-      },
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": [
-        {
-          "linkTypeRid": "ri.AdCampaignRegistry.registry-catalog-snapshots.AdCatalogSnapshot",
-          "status": "ACTIVE",
-          "cardinality": "MANY",
-          "apiName": "catalogSnapshots",
-          "displayName": "Ad Catalog Snapshot",
-          "objectTypeApiName": "AdCatalogSnapshot"
-        },
-        {
-          "linkTypeRid": "ri.AdCampaignRegistry.registry-placement-policies.AdPlacementPolicy",
-          "status": "ACTIVE",
-          "cardinality": "MANY",
-          "apiName": "placementPolicies",
-          "displayName": "Ad Placement Policy",
-          "objectTypeApiName": "AdPlacementPolicy"
-        },
-        {
-          "linkTypeRid": "ri.AdCampaignRegistry.registry-verification-runs.VerificationRun",
-          "status": "ACTIVE",
-          "cardinality": "MANY",
-          "apiName": "verificationRuns",
-          "displayName": "Verification Run",
-          "objectTypeApiName": "VerificationRun"
-        }
-      ]
-    },
-    "AdCatalogSnapshot": {
-      "objectType": {
-        "apiName": "AdCatalogSnapshot",
-        "description": "Verified static catalog snapshot derived from public/catalog.json and public/catalog.json.sha256, linked to its parent AdCampaignRegistry.",
-        "displayName": "Ad Catalog Snapshot",
-        "pluralDisplayName": "",
-        "primaryKey": "snapshotId",
-        "titleProperty": "schemaVersion",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
-        "properties": {
-          "snapshotId": {
-            "displayName": "SnapshotId",
-            "rid": "ri.AdCatalogSnapshot.snapshotId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "registryId": {
-            "displayName": "RegistryId",
-            "rid": "ri.AdCatalogSnapshot.registryId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "schemaVersion": {
-            "displayName": "SchemaVersion",
-            "rid": "ri.AdCatalogSnapshot.schemaVersion",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "inputsSha256": {
-            "displayName": "InputsSha256",
-            "rid": "ri.AdCatalogSnapshot.inputsSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "catalogSha256": {
-            "displayName": "CatalogSha256",
-            "rid": "ri.AdCatalogSnapshot.catalogSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "sidecarSha256": {
-            "displayName": "SidecarSha256",
-            "rid": "ri.AdCatalogSnapshot.sidecarSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "campaignCount": {
-            "displayName": "CampaignCount",
-            "rid": "ri.AdCatalogSnapshot.campaignCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "slotCount": {
-            "displayName": "SlotCount",
-            "rid": "ri.AdCatalogSnapshot.slotCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "billingRail": {
-            "displayName": "BillingRail",
-            "rid": "ri.AdCatalogSnapshot.billingRail",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "generatedAt": {
-            "displayName": "GeneratedAt",
-            "rid": "ri.AdCatalogSnapshot.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          },
-          "egressPermitted": {
-            "displayName": "EgressPermitted",
-            "rid": "ri.AdCatalogSnapshot.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.AdCatalogSnapshot.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.AdCatalogSnapshot.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.AdCatalogSnapshot.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.AdCatalogSnapshot.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "verifiedAt": {
-            "displayName": "VerifiedAt",
-            "rid": "ri.AdCatalogSnapshot.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          }
-        },
-        "rid": "ri.AdCatalogSnapshot",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "AdServerGovernedArtifact": {
-          "properties": {},
-          "propertiesV2": {},
-          "links": {},
-          "actionTypes": {}
-        }
-      },
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": [
-        {
-          "linkTypeRid": "ri.AdCampaignRegistry.registry-catalog-snapshots.AdCatalogSnapshot",
-          "status": "ACTIVE",
-          "apiName": "campaignRegistry",
-          "displayName": "Ad Campaign Registry",
-          "objectTypeApiName": "AdCampaignRegistry",
-          "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "registryId"
-        }
-      ]
-    },
-    "AdPlacementPolicy": {
-      "objectType": {
-        "apiName": "AdPlacementPolicy",
-        "description": "Governed placement policy for first-party ad slots, tier constraints, billing rail, and Hermes profile runtime binding.",
-        "displayName": "Ad Placement Policy",
-        "pluralDisplayName": "",
-        "primaryKey": "policyId",
-        "titleProperty": "slotName",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
-        "properties": {
-          "policyId": {
-            "displayName": "PolicyId",
-            "rid": "ri.AdPlacementPolicy.policyId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "registryId": {
-            "displayName": "RegistryId",
-            "rid": "ri.AdPlacementPolicy.registryId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "slotName": {
-            "displayName": "SlotName",
-            "rid": "ri.AdPlacementPolicy.slotName",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "tier": {
-            "displayName": "Tier",
-            "rid": "ri.AdPlacementPolicy.tier",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "billingRail": {
-            "displayName": "BillingRail",
-            "rid": "ri.AdPlacementPolicy.billingRail",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "houseFallbackEnabled": {
-            "displayName": "HouseFallbackEnabled",
-            "rid": "ri.AdPlacementPolicy.houseFallbackEnabled",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "profileId": {
-            "displayName": "ProfileId",
-            "rid": "ri.AdPlacementPolicy.profileId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "profileSchemaVersion": {
-            "displayName": "ProfileSchemaVersion",
-            "rid": "ri.AdPlacementPolicy.profileSchemaVersion",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "cronScriptName": {
-            "displayName": "CronScriptName",
-            "rid": "ri.AdPlacementPolicy.cronScriptName",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "egressPermitted": {
-            "displayName": "EgressPermitted",
-            "rid": "ri.AdPlacementPolicy.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.AdPlacementPolicy.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.AdPlacementPolicy.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.AdPlacementPolicy.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.AdPlacementPolicy.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "verifiedAt": {
-            "displayName": "VerifiedAt",
-            "rid": "ri.AdPlacementPolicy.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          }
-        },
-        "rid": "ri.AdPlacementPolicy",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "AdServerGovernedArtifact": {
-          "properties": {},
-          "propertiesV2": {},
-          "links": {},
-          "actionTypes": {}
-        }
-      },
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": [
-        {
-          "linkTypeRid": "ri.AdCampaignRegistry.registry-placement-policies.AdPlacementPolicy",
-          "status": "ACTIVE",
-          "apiName": "campaignRegistry",
-          "displayName": "Ad Campaign Registry",
-          "objectTypeApiName": "AdCampaignRegistry",
-          "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "registryId"
-        },
-        {
-          "linkTypeRid": "ri.AdPlacementPolicy.policy-growth-observations.GrowthEvidenceObservation",
-          "status": "ACTIVE",
-          "cardinality": "MANY",
-          "apiName": "growthObservations",
-          "displayName": "Growth Evidence Observation",
-          "objectTypeApiName": "GrowthEvidenceObservation"
-        }
-      ]
-    },
-    "GrowthEvidenceObservation": {
-      "objectType": {
-        "apiName": "GrowthEvidenceObservation",
-        "description": "Murakumo ad-network growth evidence probe observation enforcing MEASURE evidence floor (>=1 row) and unmeasured=null discipline.",
-        "displayName": "Growth Evidence Observation",
-        "pluralDisplayName": "",
-        "primaryKey": "observationId",
-        "titleProperty": "summary",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
-        "properties": {
-          "observationId": {
-            "displayName": "ObservationId",
-            "rid": "ri.GrowthEvidenceObservation.observationId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "policyId": {
-            "displayName": "PolicyId",
-            "rid": "ri.GrowthEvidenceObservation.policyId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "summary": {
-            "displayName": "Summary",
-            "rid": "ri.GrowthEvidenceObservation.summary",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "evidenceStatus": {
-            "displayName": "EvidenceStatus",
-            "rid": "ri.GrowthEvidenceObservation.evidenceStatus",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "measureRowCount": {
-            "displayName": "MeasureRowCount",
-            "rid": "ri.GrowthEvidenceObservation.measureRowCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "advertiserLeads": {
-            "displayName": "AdvertiserLeads",
-            "rid": "ri.GrowthEvidenceObservation.advertiserLeads",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "unmeasuredNullVerified": {
-            "displayName": "UnmeasuredNullVerified",
-            "rid": "ri.GrowthEvidenceObservation.unmeasuredNullVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "evidenceFloorPassed": {
-            "displayName": "EvidenceFloorPassed",
-            "rid": "ri.GrowthEvidenceObservation.evidenceFloorPassed",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "measuredAt": {
-            "displayName": "MeasuredAt",
-            "rid": "ri.GrowthEvidenceObservation.measuredAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          },
-          "egressPermitted": {
-            "displayName": "EgressPermitted",
-            "rid": "ri.GrowthEvidenceObservation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.GrowthEvidenceObservation.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.GrowthEvidenceObservation.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.GrowthEvidenceObservation.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.GrowthEvidenceObservation.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "recordedAt": {
-            "displayName": "RecordedAt",
-            "rid": "ri.GrowthEvidenceObservation.recordedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          }
-        },
-        "rid": "ri.GrowthEvidenceObservation",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "AdServerGovernedArtifact": {
-          "properties": {},
-          "propertiesV2": {},
-          "links": {},
-          "actionTypes": {}
-        }
-      },
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": [
-        {
-          "linkTypeRid": "ri.AdPlacementPolicy.policy-growth-observations.GrowthEvidenceObservation",
-          "status": "ACTIVE",
-          "apiName": "placementPolicy",
-          "displayName": "Ad Placement Policy",
-          "objectTypeApiName": "AdPlacementPolicy",
-          "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "policyId"
-        }
-      ]
-    },
-    "VerificationRun": {
-      "objectType": {
-        "apiName": "VerificationRun",
-        "description": "Headless verification receipt across 21mbp (local-node24) and Awai VM (awai-vm-linux) recording SDK tree SHA-256 determinism, digest parity, and zero .sh/.mjs hygiene.",
-        "displayName": "Verification Run",
-        "pluralDisplayName": "",
-        "primaryKey": "runId",
-        "titleProperty": "executionPlane",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
-        "properties": {
-          "runId": {
-            "displayName": "RunId",
-            "rid": "ri.VerificationRun.runId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "registryId": {
-            "displayName": "RegistryId",
-            "rid": "ri.VerificationRun.registryId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "executionPlane": {
-            "displayName": "ExecutionPlane",
-            "rid": "ri.VerificationRun.executionPlane",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "sdkTreeSha256": {
-            "displayName": "SdkTreeSha256",
-            "rid": "ri.VerificationRun.sdkTreeSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "sdkSha256": {
-            "displayName": "SdkSha256",
-            "rid": "ri.VerificationRun.sdkSha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "shellScriptCount": {
-            "displayName": "ShellScriptCount",
-            "rid": "ri.VerificationRun.shellScriptCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "mjsFileCount": {
-            "displayName": "MjsFileCount",
-            "rid": "ri.VerificationRun.mjsFileCount",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "hygieneClean": {
-            "displayName": "HygieneClean",
-            "rid": "ri.VerificationRun.hygieneClean",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "staticDigestsMatch": {
-            "displayName": "StaticDigestsMatch",
-            "rid": "ri.VerificationRun.staticDigestsMatch",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "egressPermitted": {
-            "displayName": "EgressPermitted",
-            "rid": "ri.VerificationRun.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "dryRunVerified": {
-            "displayName": "DryRunVerified",
-            "rid": "ri.VerificationRun.dryRunVerified",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.VerificationRun.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.VerificationRun.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.VerificationRun.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "verifiedAt": {
-            "displayName": "VerifiedAt",
-            "rid": "ri.VerificationRun.verifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          }
-        },
-        "rid": "ri.VerificationRun",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "AdServerGovernedArtifact": {
-          "properties": {},
-          "propertiesV2": {},
-          "links": {},
-          "actionTypes": {}
-        }
-      },
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": [
-        {
-          "linkTypeRid": "ri.AdCampaignRegistry.registry-verification-runs.VerificationRun",
-          "status": "ACTIVE",
-          "apiName": "campaignRegistry",
-          "displayName": "Ad Campaign Registry",
-          "objectTypeApiName": "AdCampaignRegistry",
-          "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "registryId"
-        }
-      ]
-    }
-  },
-  "queryTypes": {},
   "actionTypes": {
-    "register-campaign-registry": {
-      "rid": "ri.action.register-campaign-registry",
-      "apiName": "register-campaign-registry",
-      "displayName": "Register Campaign Registry",
-      "description": "Verify and register public/campaigns.json and its SHA-256 sidecar digest under ADR-2608130100 & ADR-0093.",
+    "activate-campaign": {
+      "apiName": "activate-campaign",
+      "description": "Transition a campaign from paused or draft status to active, enabling auction participation.",
+      "displayName": "Activate Campaign",
+      "operations": [
+        {
+          "objectTypeApiName": "Campaign",
+          "type": "createObject"
+        }
+      ],
       "parameters": {
-        "registryId": {
-          "displayName": "RegistryId",
-          "description": "",
-          "required": true,
+        "advertiserId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "AdvertiserId",
+          "required": true,
           "typeClasses": []
         },
-        "schemaVersion": {
-          "displayName": "SchemaVersion",
+        "bidAmountUsd": {
+          "dataType": {
+            "type": "double"
+          },
           "description": "",
-          "required": true,
+          "displayName": "BidAmountUsd",
+          "required": false,
+          "typeClasses": []
+        },
+        "bidModel": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "BidModel",
+          "required": true,
           "typeClasses": []
         },
-        "sourceFile": {
-          "displayName": "SourceFile",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "sourceVar": {
-          "displayName": "SourceVar",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "inputsSha256": {
-          "displayName": "InputsSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "campaignsSha256": {
-          "displayName": "CampaignsSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "sidecarSha256": {
-          "displayName": "SidecarSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "campaignCount": {
-          "displayName": "CampaignCount",
-          "description": "",
-          "required": true,
+        "budgetMicroUsdc": {
           "dataType": {
             "type": "integer"
           },
+          "description": "",
+          "displayName": "BudgetMicroUsdc",
+          "required": false,
           "typeClasses": []
         },
-        "withheldCount": {
-          "displayName": "WithheldCount",
-          "description": "",
-          "required": true,
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "generatedAt": {
-          "displayName": "GeneratedAt",
-          "description": "",
-          "required": true,
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
           "displayName": "EgressPermitted",
-          "description": "",
           "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
           "typeClasses": []
         },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
+        "entityId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "type": "oneOf",
                 "options": [
                   {
                     "displayName": "VALIDATE_ONLY",
@@ -1445,213 +104,181 @@
                     "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
-                "otherValuesAllowed": false
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
           "dataType": {
             "type": "string"
           },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "verifiedAt": {
-          "displayName": "VerifiedAt",
           "description": "",
+          "displayName": "Status",
           "required": true,
+          "typeClasses": []
+        },
+        "targetingTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetingTier",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
           "typeClasses": []
         }
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "AdCampaignRegistry"
-        }
-      ],
+      "rid": "ri.action.activate-campaign",
       "status": "ACTIVE"
     },
-    "register-catalog-snapshot": {
-      "rid": "ri.action.register-catalog-snapshot",
-      "apiName": "register-catalog-snapshot",
-      "displayName": "Register Catalog Snapshot",
-      "description": "Verify and register public/catalog.json and its SHA-256 sidecar digest linked to an AdCampaignRegistry.",
+    "approve-creative": {
+      "apiName": "approve-creative",
+      "description": "Mark a creative as approved for serving after review pipeline completion.",
+      "displayName": "Approve Creative",
+      "operations": [
+        {
+          "objectTypeApiName": "Creative",
+          "type": "createObject"
+        }
+      ],
       "parameters": {
-        "snapshotId": {
-          "displayName": "SnapshotId",
-          "description": "",
-          "required": true,
+        "assetUrl": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "AssetUrl",
+          "required": true,
           "typeClasses": []
         },
-        "registryId": {
-          "displayName": "RegistryId",
-          "description": "",
-          "required": true,
+        "campaignId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "CampaignId",
+          "required": true,
           "typeClasses": []
         },
-        "schemaVersion": {
-          "displayName": "SchemaVersion",
-          "description": "",
-          "required": true,
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "inputsSha256": {
-          "displayName": "InputsSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "catalogSha256": {
-          "displayName": "CatalogSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "sidecarSha256": {
-          "displayName": "SidecarSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "campaignCount": {
-          "displayName": "CampaignCount",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "slotCount": {
-          "displayName": "SlotCount",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "billingRail": {
-          "displayName": "BillingRail",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "usdc-base-x402",
-                    "value": "usdc-base-x402"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "generatedAt": {
-          "displayName": "GeneratedAt",
-          "description": "",
-          "required": true,
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
           "displayName": "EgressPermitted",
-          "description": "",
           "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
           "typeClasses": []
         },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
+        "entityId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "type": "oneOf",
                 "options": [
                   {
                     "displayName": "VALIDATE_ONLY",
@@ -1662,442 +289,420 @@
                     "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
-                "otherValuesAllowed": false
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
+        "format": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "Format",
+          "required": true,
           "typeClasses": []
         },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "type": "oneOf",
                 "options": [
                   {
-                    "displayName": "validated",
-                    "value": "validated"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "planned",
-                    "value": "planned"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
-                    "displayName": "verified",
-                    "value": "verified"
+                    "displayName": "recorded",
+                    "value": "recorded"
                   },
                   {
-                    "displayName": "rejected",
-                    "value": "rejected"
+                    "displayName": "blocked",
+                    "value": "blocked"
                   }
                 ],
-                "otherValuesAllowed": false
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "verifiedAt": {
-          "displayName": "VerifiedAt",
+        "heightPx": {
+          "dataType": {
+            "type": "integer"
+          },
           "description": "",
-          "required": true,
+          "displayName": "HeightPx",
+          "required": false,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "widthPx": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WidthPx",
+          "required": false,
           "typeClasses": []
         }
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "AdCatalogSnapshot"
-        }
-      ],
+      "rid": "ri.action.approve-creative",
       "status": "ACTIVE"
     },
-    "register-placement-policy": {
-      "rid": "ri.action.register-placement-policy",
-      "apiName": "register-placement-policy",
-      "displayName": "Register Placement Policy",
-      "description": "Register a placement policy governing a first-party ad slot and its zero-.sh Hermes cron binding.",
+    "deactivate-placement-slot": {
+      "apiName": "deactivate-placement-slot",
+      "description": "Disable a placement slot from serving ad requests.",
+      "displayName": "Deactivate Placement Slot",
+      "operations": [
+        {
+          "objectTypeApiName": "PlacementSlot",
+          "type": "createObject"
+        }
+      ],
       "parameters": {
-        "policyId": {
-          "displayName": "PolicyId",
-          "description": "",
-          "required": true,
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "registryId": {
-          "displayName": "RegistryId",
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
           "description": "",
+          "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "geoRegion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GeoRegion",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "maxImpressionsPerHour": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MaxImpressionsPerHour",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publisherId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublisherId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "slotName": {
-          "displayName": "SlotName",
-          "description": "",
-          "required": true,
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "SlotName",
+          "required": true,
           "typeClasses": []
         },
         "tier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
           "displayName": "Tier",
-          "description": "",
           "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "general",
-                    "value": "general"
-                  },
-                  {
-                    "displayName": "adult",
-                    "value": "adult"
-                  },
-                  {
-                    "displayName": "house-only",
-                    "value": "house-only"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "billingRail": {
-          "displayName": "BillingRail",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "usdc-base-x402",
-                    "value": "usdc-base-x402"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "houseFallbackEnabled": {
-          "displayName": "HouseFallbackEnabled",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
           "typeClasses": []
         },
-        "profileId": {
-          "displayName": "ProfileId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "profileSchemaVersion": {
-          "displayName": "ProfileSchemaVersion",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "cronScriptName": {
-          "displayName": "CronScriptName",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "displayName": "EgressPermitted",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "rejected",
-                    "value": "rejected"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "verifiedAt": {
-          "displayName": "VerifiedAt",
-          "description": "",
-          "required": true,
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
           "typeClasses": []
         }
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "AdPlacementPolicy"
-        }
-      ],
+      "rid": "ri.action.deactivate-placement-slot",
       "status": "ACTIVE"
     },
-    "record-growth-observation": {
-      "rid": "ri.action.record-growth-observation",
-      "apiName": "record-growth-observation",
-      "displayName": "Record Growth Observation",
-      "description": "Record a Murakumo growth evidence observation after enforcing the MEASURE>=1 evidence floor and unmeasured=null discipline.",
+    "pause-campaign": {
+      "apiName": "pause-campaign",
+      "description": "Halt a campaign's auction participation without consuming remaining budget.",
+      "displayName": "Pause Campaign",
+      "operations": [
+        {
+          "objectTypeApiName": "Campaign",
+          "type": "createObject"
+        }
+      ],
       "parameters": {
-        "observationId": {
-          "displayName": "ObservationId",
-          "description": "",
-          "required": true,
+        "advertiserId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "AdvertiserId",
+          "required": true,
           "typeClasses": []
         },
-        "policyId": {
-          "displayName": "PolicyId",
-          "description": "",
-          "required": true,
+        "bidAmountUsd": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
+          "description": "",
+          "displayName": "BidAmountUsd",
+          "required": false,
           "typeClasses": []
         },
-        "summary": {
-          "displayName": "Summary",
-          "description": "",
-          "required": true,
+        "bidModel": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "BidModel",
+          "required": true,
           "typeClasses": []
         },
-        "evidenceStatus": {
-          "displayName": "EvidenceStatus",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "measured",
-                    "value": "measured"
-                  },
-                  {
-                    "displayName": "refused-observer-failed",
-                    "value": "refused-observer-failed"
-                  },
-                  {
-                    "displayName": "refused-evidence-floor",
-                    "value": "refused-evidence-floor"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "measureRowCount": {
-          "displayName": "MeasureRowCount",
-          "description": "",
-          "required": true,
+        "budgetMicroUsdc": {
           "dataType": {
             "type": "integer"
           },
+          "description": "",
+          "displayName": "BudgetMicroUsdc",
+          "required": false,
           "typeClasses": []
         },
-        "advertiserLeads": {
-          "displayName": "AdvertiserLeads",
-          "description": "",
-          "required": true,
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "unmeasuredNullVerified": {
-          "displayName": "UnmeasuredNullVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "evidenceFloorPassed": {
-          "displayName": "EvidenceFloorPassed",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "measuredAt": {
-          "displayName": "MeasuredAt",
-          "description": "",
-          "required": true,
+        "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
           "displayName": "EgressPermitted",
-          "description": "",
           "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
           "typeClasses": []
         },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
+        "entityId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "type": "oneOf",
                 "options": [
                   {
                     "displayName": "VALIDATE_ONLY",
@@ -2108,208 +713,190 @@
                     "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
-                "otherValuesAllowed": false
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
           "description": "",
+          "displayName": "GovernanceStatus",
           "required": true,
-          "dataType": {
-            "type": "string"
-          },
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "type": "oneOf",
                 "options": [
                   {
-                    "displayName": "validated",
-                    "value": "validated"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "planned",
-                    "value": "planned"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
-                    "displayName": "verified",
-                    "value": "verified"
+                    "displayName": "recorded",
+                    "value": "recorded"
                   },
                   {
-                    "displayName": "rejected",
-                    "value": "rejected"
+                    "displayName": "blocked",
+                    "value": "blocked"
                   }
                 ],
-                "otherValuesAllowed": false
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "recordedAt": {
-          "displayName": "RecordedAt",
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
           "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": true,
+          "typeClasses": []
+        },
+        "targetingTier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetingTier",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
           "typeClasses": []
         }
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "GrowthEvidenceObservation"
-        }
-      ],
+      "rid": "ri.action.pause-campaign",
       "status": "ACTIVE"
     },
-    "record-verification-run": {
-      "rid": "ri.action.record-verification-run",
-      "apiName": "record-verification-run",
-      "displayName": "Record Verification Run",
-      "description": "Record a headless local-node24 or awai-vm-linux verification run with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.",
+    "record-billing-event": {
+      "apiName": "record-billing-event",
+      "description": "Log an impression or click event and accrue the charge against the campaign budget.",
+      "displayName": "Record Billing Event",
+      "operations": [
+        {
+          "objectTypeApiName": "BillingEvent",
+          "type": "createObject"
+        }
+      ],
       "parameters": {
-        "runId": {
-          "displayName": "RunId",
-          "description": "",
-          "required": true,
+        "campaignId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "CampaignId",
+          "required": true,
           "typeClasses": []
         },
-        "registryId": {
-          "displayName": "RegistryId",
-          "description": "",
-          "required": true,
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "executionPlane": {
-          "displayName": "ExecutionPlane",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "awai-vm-linux",
-                    "value": "awai-vm-linux"
-                  },
-                  {
-                    "displayName": "local-node24",
-                    "value": "local-node24"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "sdkTreeSha256": {
-          "displayName": "SdkTreeSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "sdkSha256": {
-          "displayName": "SdkSha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "shellScriptCount": {
-          "displayName": "ShellScriptCount",
-          "description": "",
-          "required": true,
+        "chargeMicroUsdc": {
           "dataType": {
             "type": "integer"
           },
+          "description": "",
+          "displayName": "ChargeMicroUsdc",
+          "required": true,
           "typeClasses": []
         },
-        "mjsFileCount": {
-          "displayName": "MjsFileCount",
-          "description": "",
-          "required": true,
+        "createdAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
-          "typeClasses": []
-        },
-        "hygieneClean": {
-          "displayName": "HygieneClean",
           "description": "",
+          "displayName": "CreatedAt",
           "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "staticDigestsMatch": {
-          "displayName": "StaticDigestsMatch",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
           "typeClasses": []
         },
         "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
           "displayName": "EgressPermitted",
-          "description": "",
           "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
           "typeClasses": []
         },
-        "dryRunVerified": {
-          "displayName": "DryRunVerified",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
+        "entityId": {
           "dataType": {
             "type": "string"
           },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventKind",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "type": "oneOf",
                 "options": [
                   {
                     "displayName": "VALIDATE_ONLY",
@@ -2320,80 +907,2031 @@
                     "value": "VALIDATE_AND_EXECUTE"
                   }
                 ],
-                "otherValuesAllowed": false
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
+        "governanceStatus": {
           "dataType": {
             "type": "string"
           },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
           "description": "",
+          "displayName": "GovernanceStatus",
           "required": true,
-          "dataType": {
-            "type": "string"
-          },
           "typeClasses": [],
           "validation": {
             "defaultValidation": {
               "allowedValues": {
-                "type": "oneOf",
                 "options": [
                   {
-                    "displayName": "validated",
-                    "value": "validated"
+                    "displayName": "admitted",
+                    "value": "admitted"
                   },
                   {
-                    "displayName": "planned",
-                    "value": "planned"
+                    "displayName": "passed",
+                    "value": "passed"
                   },
                   {
-                    "displayName": "verified",
-                    "value": "verified"
+                    "displayName": "recorded",
+                    "value": "recorded"
                   },
                   {
-                    "displayName": "rejected",
-                    "value": "rejected"
+                    "displayName": "blocked",
+                    "value": "blocked"
                   }
                 ],
-                "otherValuesAllowed": false
+                "otherValuesAllowed": false,
+                "type": "oneOf"
               }
             }
           }
         },
-        "verifiedAt": {
-          "displayName": "VerifiedAt",
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
           "description": "",
-          "required": true,
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "occurredAt": {
           "dataType": {
             "type": "timestamp"
           },
+          "description": "",
+          "displayName": "OccurredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "placementSlotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlacementSlotId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
           "typeClasses": []
         }
       },
+      "rid": "ri.action.record-billing-event",
+      "status": "ACTIVE"
+    },
+    "verify-topup-transaction": {
+      "apiName": "verify-topup-transaction",
+      "description": "Confirm on-chain verification of an x402 USDC deposit via treasury RPC.",
+      "displayName": "Verify Top-Up Transaction",
       "operations": [
         {
-          "type": "createObject",
-          "objectTypeApiName": "VerificationRun"
+          "objectTypeApiName": "TopUpTransaction",
+          "type": "createObject"
         }
       ],
+      "parameters": {
+        "advertiserId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdvertiserId",
+          "required": true,
+          "typeClasses": []
+        },
+        "amountMicroUsdc": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AmountMicroUsdc",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chainId": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ChainId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "txHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TxHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verificationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-topup-transaction",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "gov.DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "BillingEvent": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "campaign",
+          "cardinality": "ONE",
+          "displayName": "campaign",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Campaign.campaign-has-billing-event.BillingEvent",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "billingEvents",
+          "cardinality": "MANY",
+          "displayName": "billingEvents",
+          "linkTypeRid": "ri.BillingEvent.billing-event-occured-at-slot.PlacementSlot",
+          "objectTypeApiName": "PlacementSlot",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "BillingEvent",
+        "datasources": [],
+        "description": "An impression or click event POSTed to /event, accruing against the advertiser's prepaid balance.",
+        "displayName": "Billing Event",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "campaignId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CampaignId",
+            "rid": "ri.BillingEvent.campaignId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BillingEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chargeMicroUsdc": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ChargeMicroUsdc",
+            "rid": "ri.BillingEvent.chargeMicroUsdc",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.BillingEvent.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.BillingEvent.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.BillingEvent.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventKind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventKind",
+            "rid": "ri.BillingEvent.eventKind",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.BillingEvent.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.BillingEvent.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.BillingEvent.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "occurredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OccurredAt",
+            "rid": "ri.BillingEvent.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BillingEvent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "placementSlotId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlacementSlotId",
+            "rid": "ri.BillingEvent.placementSlotId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BillingEvent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.BillingEvent.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.BillingEvent.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.BillingEvent",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Campaign": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "creatives",
+          "cardinality": "MANY",
+          "displayName": "creatives",
+          "linkTypeRid": "ri.Campaign.campaign-has-creative.Creative",
+          "objectTypeApiName": "Creative",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "billingEvents",
+          "cardinality": "MANY",
+          "displayName": "billingEvents",
+          "linkTypeRid": "ri.Campaign.campaign-has-billing-event.BillingEvent",
+          "objectTypeApiName": "BillingEvent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "campaign",
+          "cardinality": "ONE",
+          "displayName": "campaign",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TopUpTransaction.top-up-funds-campaign.Campaign",
+          "objectTypeApiName": "TopUpTransaction",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-adserver-to-repository-anchor.Campaign",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-adserver-to-canonical-parent.Campaign",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Campaign",
+        "datasources": [],
+        "description": "A paid advertising campaign managed by cloud-itonami's governor loop, funded via x402 USDC deposits.",
+        "displayName": "Campaign",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "advertiserId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdvertiserId",
+            "rid": "ri.Campaign.advertiserId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bidAmountUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BidAmountUsd",
+            "rid": "ri.Campaign.bidAmountUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bidModel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BidModel",
+            "rid": "ri.Campaign.bidModel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "budgetMicroUsdc": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BudgetMicroUsdc",
+            "rid": "ri.Campaign.budgetMicroUsdc",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Campaign.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Campaign.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Campaign.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Campaign.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Campaign.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Campaign.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Campaign.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Campaign.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.Campaign.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetingTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetingTier",
+            "rid": "ri.Campaign.targetingTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Campaign.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Campaign.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Campaign",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Creative": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "campaign",
+          "cardinality": "ONE",
+          "displayName": "campaign",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Campaign.campaign-has-creative.Creative",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Creative",
+        "datasources": [],
+        "description": "An ad creative asset served during auction wins, bound to a campaign.",
+        "displayName": "Creative",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "assetUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AssetUrl",
+            "rid": "ri.Creative.assetUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "campaignId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CampaignId",
+            "rid": "ri.Creative.campaignId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Creative.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Creative.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Creative.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.Creative.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Creative.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "format": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Format",
+            "rid": "ri.Creative.format",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Creative.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "heightPx": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HeightPx",
+            "rid": "ri.Creative.heightPx",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.Creative.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Creative.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Creative.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Creative.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Creative.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "widthPx": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WidthPx",
+            "rid": "ri.Creative.widthPx",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Creative",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "HouseAd": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "placementSlot",
+          "cardinality": "ONE",
+          "displayName": "placementSlot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PlacementSlot.placement-slot-serves-house-ad.HouseAd",
+          "objectTypeApiName": "PlacementSlot",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "HouseAd",
+        "datasources": [],
+        "description": "A first-party promotional ad served when no paid campaign wins the auction.",
+        "displayName": "House Ad",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HouseAd.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.HouseAd.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creativeUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CreativeUrl",
+            "rid": "ri.HouseAd.creativeUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.HouseAd.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HouseAd.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.HouseAd.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "fallbackPriority": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FallbackPriority",
+            "rid": "ri.HouseAd.fallbackPriority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "format": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Format",
+            "rid": "ri.HouseAd.format",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.HouseAd.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.HouseAd.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastServedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastServedAt",
+            "rid": "ri.HouseAd.lastServedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HouseAd.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HouseAd.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.HouseAd.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.HouseAd.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.HouseAd",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PlacementSlot": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "placementSlot",
+          "cardinality": "ONE",
+          "displayName": "placementSlot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BillingEvent.billing-event-occured-at-slot.PlacementSlot",
+          "objectTypeApiName": "BillingEvent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "houseAds",
+          "cardinality": "MANY",
+          "displayName": "houseAds",
+          "linkTypeRid": "ri.PlacementSlot.placement-slot-serves-house-ad.HouseAd",
+          "objectTypeApiName": "HouseAd",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PlacementSlot",
+        "datasources": [],
+        "description": "A publisher placement slot on a page or app surface that requests ads via /serve.",
+        "displayName": "Placement Slot",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PlacementSlot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PlacementSlot.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PlacementSlot.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PlacementSlot.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PlacementSlot.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "geoRegion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GeoRegion",
+            "rid": "ri.PlacementSlot.geoRegion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PlacementSlot.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.PlacementSlot.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxImpressionsPerHour": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxImpressionsPerHour",
+            "rid": "ri.PlacementSlot.maxImpressionsPerHour",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PlacementSlot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publisherId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublisherId",
+            "rid": "ri.PlacementSlot.publisherId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PlacementSlot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "slotName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SlotName",
+            "rid": "ri.PlacementSlot.slotName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Tier",
+            "rid": "ri.PlacementSlot.tier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PlacementSlot.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PlacementSlot.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PlacementSlot",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "TopUpTransaction": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "topUps",
+          "cardinality": "MANY",
+          "displayName": "topUps",
+          "linkTypeRid": "ri.TopUpTransaction.top-up-funds-campaign.Campaign",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "TopUpTransaction",
+        "datasources": [],
+        "description": "An x402 USDC on-chain deposit verified via treasury over a keyless Base RPC.",
+        "displayName": "Top-Up Transaction",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "advertiserId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdvertiserId",
+            "rid": "ri.TopUpTransaction.advertiserId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "amountMicroUsdc": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AmountMicroUsdc",
+            "rid": "ri.TopUpTransaction.amountMicroUsdc",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TopUpTransaction.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainId": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ChainId",
+            "rid": "ri.TopUpTransaction.chainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.TopUpTransaction.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.TopUpTransaction.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TopUpTransaction.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.TopUpTransaction.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.TopUpTransaction.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TopUpTransaction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TopUpTransaction.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "txHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TxHash",
+            "rid": "ri.TopUpTransaction.txHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.TopUpTransaction.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.TopUpTransaction.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationStatus",
+            "rid": "ri.TopUpTransaction.verificationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.TopUpTransaction.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.TopUpTransaction",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAdserverGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiAdserverGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-adserver-to-repository-anchor.Campaign",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAdserverDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiAdserverDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-adserver-to-canonical-parent.Campaign",
+          "objectTypeApiName": "Campaign",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
   "ontology": {
-    "apiName": "app-itonami-adserver",
-    "rid": "ri.ontology.itonami.ontology.app-itonami-adserver",
-    "displayName": "Awai Itonami AdServer Campaign Registry, Catalog & Growth Evidence Ontology",
-    "description": "Palantir Foundry OSDK ontology for network-awai/app-itonami-adserver: static campaigns/catalog SHA-256 sidecar parity, first-party placement policies, Murakumo growth evidence floor enforcement, and headless local/Awai-VM verification runs under ADR-2608130100 & ADR-0093."
+    "apiName": "networkAwaiAppItonamiAdserver",
+    "description": "First-party ad-server ontology modelling campaigns, creatives, placements, billing, and on-chain settlement for the x402 USDC ad network.",
+    "displayName": "Itonami Ad Server Ontology",
+    "rid": "ri.ontology.main.ontology.network-awai-app-itonami-adserver-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
+      "typeClasses": []
+    },
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
+      "typeClasses": []
+    },
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
+      "typeClasses": []
+    },
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
+      "typeClasses": []
+    }
   },
   "valueTypes": {}
 }

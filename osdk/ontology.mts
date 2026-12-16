@@ -1,21 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  BILLING_RAILS,
-  EVIDENCE_STATUSES,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  OPERATION_STATUSES,
-  PLACEMENT_TIERS,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -27,431 +23,545 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const sptStatus = defineSharedPropertyType({
-  apiName: "status",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
-});
-
-export const adServerGovernedArtifact = defineInterface({
-  apiName: "AdServerGovernedArtifact",
-  displayName: "AdServer Governed Artifact",
-  description:
-    "Common interface for app-itonami-adserver entities governed under Green-Cross (ADR-2608130100), Credential Cards (ADR-0093), static SHA-256 digest parity, and evidence-floor enforcement.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    status: sptStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: adServerGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "status", mapsTo: "status" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const adCampaignRegistry = defineObject({
-  apiName: "AdCampaignRegistry",
-  displayName: "Ad Campaign Registry",
-  pluralDisplayName: "Ad Campaign Registries",
-  description:
-    "Verified static campaign registry derived from wrangler.jsonc CAMPAIGNS_JSON and public/campaigns.json with SHA-256 sidecar parity.",
-  primaryKeyPropertyApiName: "registryId",
-  titlePropertyApiName: "schemaVersion",
+export const objCampaign = defineObject({
+  apiName: "Campaign",
+  displayName: "Campaign",
+  pluralDisplayName: "Campaigns",
+  description: "A paid advertising campaign managed by cloud-itonami's governor loop, funded via x402 USDC deposits.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    registryId: str(),
-    schemaVersion: str(),
-    sourceFile: str(),
-    sourceVar: str(),
-    inputsSha256: str(),
-    campaignsSha256: str(),
-    sidecarSha256: str(),
-    campaignCount: int(),
-    withheldCount: int(),
-    generatedAt: ts(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
+    entityId: str(),
+    advertiserId: str(),
     status: str(),
-    verifiedAt: ts(),
+    bidModel: str(),
+    bidAmountUsd: dbl(),
+    budgetMicroUsdc: int(),
+    targetingTier: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const adCatalogSnapshot = defineObject({
-  apiName: "AdCatalogSnapshot",
-  displayName: "Ad Catalog Snapshot",
-  pluralDisplayName: "Ad Catalog Snapshots",
-  description:
-    "Verified static catalog snapshot derived from public/catalog.json and public/catalog.json.sha256, linked to its parent AdCampaignRegistry.",
-  primaryKeyPropertyApiName: "snapshotId",
-  titlePropertyApiName: "schemaVersion",
+export const objCreative = defineObject({
+  apiName: "Creative",
+  displayName: "Creative",
+  pluralDisplayName: "Creatives",
+  description: "An ad creative asset served during auction wins, bound to a campaign.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    snapshotId: str(),
-    registryId: str(),
-    schemaVersion: str(),
-    inputsSha256: str(),
-    catalogSha256: str(),
-    sidecarSha256: str(),
-    campaignCount: int(),
-    slotCount: int(),
-    billingRail: str(),
-    generatedAt: ts(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    entityId: str(),
+    campaignId: str(),
+    format: str(),
+    assetUrl: str(),
+    widthPx: int(),
+    heightPx: int(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const adPlacementPolicy = defineObject({
-  apiName: "AdPlacementPolicy",
-  displayName: "Ad Placement Policy",
-  pluralDisplayName: "Ad Placement Policies",
-  description:
-    "Governed placement policy for first-party ad slots, tier constraints, billing rail, and Hermes profile runtime binding.",
-  primaryKeyPropertyApiName: "policyId",
-  titlePropertyApiName: "slotName",
+export const objPlacementSlot = defineObject({
+  apiName: "PlacementSlot",
+  displayName: "Placement Slot",
+  pluralDisplayName: "Placement Slots",
+  description: "A publisher placement slot on a page or app surface that requests ads via /serve.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    policyId: str(),
-    registryId: str(),
+    entityId: str(),
+    publisherId: str(),
     slotName: str(),
     tier: str(),
-    billingRail: str(),
-    houseFallbackEnabled: bool(),
-    profileId: str(),
-    profileSchemaVersion: str(),
-    cronScriptName: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    geoRegion: str(),
+    maxImpressionsPerHour: int(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const growthEvidenceObservation = defineObject({
-  apiName: "GrowthEvidenceObservation",
-  displayName: "Growth Evidence Observation",
-  pluralDisplayName: "Growth Evidence Observations",
-  description:
-    "Murakumo ad-network growth evidence probe observation enforcing MEASURE evidence floor (>=1 row) and unmeasured=null discipline.",
-  primaryKeyPropertyApiName: "observationId",
-  titlePropertyApiName: "summary",
+export const objBillingEvent = defineObject({
+  apiName: "BillingEvent",
+  displayName: "Billing Event",
+  pluralDisplayName: "Billing Events",
+  description: "An impression or click event POSTed to /event, accruing against the advertiser's prepaid balance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    observationId: str(),
-    policyId: str(),
-    summary: str(),
-    evidenceStatus: str(),
-    measureRowCount: int(),
-    advertiserLeads: int(),
-    unmeasuredNullVerified: bool(),
-    evidenceFloorPassed: bool(),
-    measuredAt: ts(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    recordedAt: ts(),
+    entityId: str(),
+    campaignId: str(),
+    eventKind: str(),
+    chargeMicroUsdc: int(),
+    placementSlotId: str(),
+    occurredAt: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const verificationRun = defineObject({
-  apiName: "VerificationRun",
-  displayName: "Verification Run",
-  pluralDisplayName: "Verification Runs",
-  description:
-    "Headless verification receipt across 21mbp (local-node24) and Awai VM (awai-vm-linux) recording SDK tree SHA-256 determinism, digest parity, and zero .sh/.mjs hygiene.",
-  primaryKeyPropertyApiName: "runId",
-  titlePropertyApiName: "executionPlane",
+export const objTopUpTransaction = defineObject({
+  apiName: "TopUpTransaction",
+  displayName: "Top-Up Transaction",
+  pluralDisplayName: "Top-Up Transactions",
+  description: "An x402 USDC on-chain deposit verified via treasury over a keyless Base RPC.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    runId: str(),
-    registryId: str(),
-    executionPlane: str(),
-    sdkTreeSha256: str(),
-    sdkSha256: str(),
-    shellScriptCount: int(),
-    mjsFileCount: int(),
-    hygieneClean: bool(),
-    staticDigestsMatch: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
+    entityId: str(),
+    advertiserId: str(),
+    txHash: str(),
+    amountMicroUsdc: int(),
+    verificationStatus: str(),
     verifiedAt: ts(),
+    chainId: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const registryCatalogSnapshotsLink = defineLink({
-  apiName: "registry-catalog-snapshots",
+export const objHouseAd = defineObject({
+  apiName: "HouseAd",
+  displayName: "House Ad",
+  pluralDisplayName: "House Ads",
+  description: "A first-party promotional ad served when no paid campaign wins the auction.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    creativeUrl: str(),
+    format: str(),
+    isActive: bool(),
+    fallbackPriority: int(),
+    lastServedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCampaignHasCreative = defineLink({
+  apiName: "campaignHasCreative",
   one: {
-    object: adCampaignRegistry,
+    object: objCampaign,
     metadata: {
-      apiName: "catalogSnapshots",
-      displayName: "Ad Catalog Snapshot",
-      pluralDisplayName: "Ad Catalog Snapshots",
+      apiName: "creatives",
+      displayName: "creatives",
+      pluralDisplayName: "creatives",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: adCatalogSnapshot,
+    object: objCreative,
     metadata: {
-      apiName: "campaignRegistry",
-      displayName: "Ad Campaign Registry",
-      pluralDisplayName: "Ad Campaign Registries",
+      apiName: "campaign",
+      displayName: "campaign",
+      pluralDisplayName: "campaign",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "registryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const registryPlacementPoliciesLink = defineLink({
-  apiName: "registry-placement-policies",
+export const linkCampaignHasBillingEvent = defineLink({
+  apiName: "campaignHasBillingEvent",
   one: {
-    object: adCampaignRegistry,
+    object: objCampaign,
     metadata: {
-      apiName: "placementPolicies",
-      displayName: "Ad Placement Policy",
-      pluralDisplayName: "Ad Placement Policies",
+      apiName: "billingEvents",
+      displayName: "billingEvents",
+      pluralDisplayName: "billingEvents",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: adPlacementPolicy,
+    object: objBillingEvent,
     metadata: {
-      apiName: "campaignRegistry",
-      displayName: "Ad Campaign Registry",
-      pluralDisplayName: "Ad Campaign Registries",
+      apiName: "campaign",
+      displayName: "campaign",
+      pluralDisplayName: "campaign",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "registryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const registryVerificationRunsLink = defineLink({
-  apiName: "registry-verification-runs",
+export const linkBillingEventOccuredAtSlot = defineLink({
+  apiName: "billingEventOccuredAtSlot",
   one: {
-    object: adCampaignRegistry,
+    object: objBillingEvent,
     metadata: {
-      apiName: "verificationRuns",
-      displayName: "Verification Run",
-      pluralDisplayName: "Verification Runs",
+      apiName: "billingEvents",
+      displayName: "billingEvents",
+      pluralDisplayName: "billingEvents",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: verificationRun,
+    object: objPlacementSlot,
     metadata: {
-      apiName: "campaignRegistry",
-      displayName: "Ad Campaign Registry",
-      pluralDisplayName: "Ad Campaign Registries",
+      apiName: "placementSlot",
+      displayName: "placementSlot",
+      pluralDisplayName: "placementSlot",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "registryId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const policyGrowthObservationsLink = defineLink({
-  apiName: "policy-growth-observations",
+export const linkTopUpFundsCampaign = defineLink({
+  apiName: "topUpFundsCampaign",
   one: {
-    object: adPlacementPolicy,
+    object: objTopUpTransaction,
     metadata: {
-      apiName: "growthObservations",
-      displayName: "Growth Evidence Observation",
-      pluralDisplayName: "Growth Evidence Observations",
+      apiName: "topUps",
+      displayName: "topUps",
+      pluralDisplayName: "topUps",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: growthEvidenceObservation,
+    object: objCampaign,
     metadata: {
-      apiName: "placementPolicy",
-      displayName: "Ad Placement Policy",
-      pluralDisplayName: "Ad Placement Policies",
+      apiName: "campaign",
+      displayName: "campaign",
+      pluralDisplayName: "campaign",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "policyId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const registerCampaignRegistry = defineCreateObjectAction({
-  objectType: adCampaignRegistry,
-  apiName: "register-campaign-registry",
-  displayName: "Register Campaign Registry",
-  description:
-    "Verify and register public/campaigns.json and its SHA-256 sidecar digest under ADR-2608130100 & ADR-0093.",
-  primaryKeyOption: "userInput",
+export const linkPlacementSlotServesHouseAd = defineLink({
+  apiName: "placementSlotServesHouseAd",
+  one: {
+    object: objPlacementSlot,
+    metadata: {
+      apiName: "houseAds",
+      displayName: "houseAds",
+      pluralDisplayName: "houseAds",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHouseAd,
+    metadata: {
+      apiName: "placementSlot",
+      displayName: "placementSlot",
+      pluralDisplayName: "placementSlot",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiAdserverToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiAdserverGovernedRecords",
+      displayName: "itonamiAdserverGovernedRecords",
+      pluralDisplayName: "itonamiAdserverGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCampaign,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiAdserverToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiAdserverDomainItems",
+      displayName: "itonamiAdserverDomainItems",
+      pluralDisplayName: "itonamiAdserverDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCampaign,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionActivateCampaign = defineCreateObjectAction({
+  objectType: objCampaign,
+  apiName: "activate-campaign",
+  displayName: "Activate Campaign",
+  description: "Transition a campaign from paused or draft status to active, enabling auction participation.",
+  status: "active",
   parameterConfiguration: {
-    registryId: requiredStr(),
-    schemaVersion: requiredStr(),
-    sourceFile: requiredStr(),
-    sourceVar: requiredStr(),
-    inputsSha256: requiredStr(),
-    campaignsSha256: requiredStr(),
-    sidecarSha256: requiredStr(),
-    campaignCount: requiredInt(),
-    withheldCount: requiredInt(),
-    generatedAt: requiredTs(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    advertiserId: reqStr(),
+    status: reqStr(),
+    bidModel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const registerCatalogSnapshot = defineCreateObjectAction({
-  objectType: adCatalogSnapshot,
-  apiName: "register-catalog-snapshot",
-  displayName: "Register Catalog Snapshot",
-  description:
-    "Verify and register public/catalog.json and its SHA-256 sidecar digest linked to an AdCampaignRegistry.",
-  primaryKeyOption: "userInput",
+export const actionPauseCampaign = defineCreateObjectAction({
+  objectType: objCampaign,
+  apiName: "pause-campaign",
+  displayName: "Pause Campaign",
+  description: "Halt a campaign's auction participation without consuming remaining budget.",
+  status: "active",
   parameterConfiguration: {
-    snapshotId: requiredStr(),
-    registryId: requiredStr(),
-    schemaVersion: requiredStr(),
-    inputsSha256: requiredStr(),
-    catalogSha256: requiredStr(),
-    sidecarSha256: requiredStr(),
-    campaignCount: requiredInt(),
-    slotCount: requiredInt(),
-    billingRail: requiredChoice(BILLING_RAILS),
-    generatedAt: requiredTs(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    advertiserId: reqStr(),
+    status: reqStr(),
+    bidModel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const registerPlacementPolicy = defineCreateObjectAction({
-  objectType: adPlacementPolicy,
-  apiName: "register-placement-policy",
-  displayName: "Register Placement Policy",
-  description:
-    "Register a placement policy governing a first-party ad slot and its zero-.sh Hermes cron binding.",
-  primaryKeyOption: "userInput",
+export const actionVerifyTopupTransaction = defineCreateObjectAction({
+  objectType: objTopUpTransaction,
+  apiName: "verify-topup-transaction",
+  displayName: "Verify Top-Up Transaction",
+  description: "Confirm on-chain verification of an x402 USDC deposit via treasury RPC.",
+  status: "active",
   parameterConfiguration: {
-    policyId: requiredStr(),
-    registryId: requiredStr(),
-    slotName: requiredStr(),
-    tier: requiredChoice(PLACEMENT_TIERS),
-    billingRail: requiredChoice(BILLING_RAILS),
-    houseFallbackEnabled: requiredBool(),
-    profileId: requiredStr(),
-    profileSchemaVersion: requiredStr(),
-    cronScriptName: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    advertiserId: reqStr(),
+    txHash: reqStr(),
+    amountMicroUsdc: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordGrowthObservation = defineCreateObjectAction({
-  objectType: growthEvidenceObservation,
-  apiName: "record-growth-observation",
-  displayName: "Record Growth Observation",
-  description:
-    "Record a Murakumo growth evidence observation after enforcing the MEASURE>=1 evidence floor and unmeasured=null discipline.",
-  primaryKeyOption: "userInput",
+export const actionRecordBillingEvent = defineCreateObjectAction({
+  objectType: objBillingEvent,
+  apiName: "record-billing-event",
+  displayName: "Record Billing Event",
+  description: "Log an impression or click event and accrue the charge against the campaign budget.",
+  status: "active",
   parameterConfiguration: {
-    observationId: requiredStr(),
-    policyId: requiredStr(),
-    summary: requiredStr(),
-    evidenceStatus: requiredChoice(EVIDENCE_STATUSES),
-    measureRowCount: requiredInt(),
-    advertiserLeads: requiredInt(),
-    unmeasuredNullVerified: requiredBool(),
-    evidenceFloorPassed: requiredBool(),
-    measuredAt: requiredTs(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    recordedAt: requiredTs(),
+    entityId: reqStr(),
+    campaignId: reqStr(),
+    eventKind: reqStr(),
+    chargeMicroUsdc: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordVerificationRun = defineCreateObjectAction({
-  objectType: verificationRun,
-  apiName: "record-verification-run",
-  displayName: "Record Verification Run",
-  description:
-    "Record a headless local-node24 or awai-vm-linux verification run with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.",
-  primaryKeyOption: "userInput",
+export const actionApproveCreative = defineCreateObjectAction({
+  objectType: objCreative,
+  apiName: "approve-creative",
+  displayName: "Approve Creative",
+  description: "Mark a creative as approved for serving after review pipeline completion.",
+  status: "active",
   parameterConfiguration: {
-    runId: requiredStr(),
-    registryId: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    sdkTreeSha256: requiredStr(),
-    sdkSha256: requiredStr(),
-    shellScriptCount: requiredInt(),
-    mjsFileCount: requiredInt(),
-    hygieneClean: requiredBool(),
-    staticDigestsMatch: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    campaignId: reqStr(),
+    format: reqStr(),
+    assetUrl: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeactivatePlacementSlot = defineCreateObjectAction({
+  objectType: objPlacementSlot,
+  apiName: "deactivate-placement-slot",
+  displayName: "Deactivate Placement Slot",
+  description: "Disable a placement slot from serving ad requests.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    publisherId: reqStr(),
+    slotName: reqStr(),
+    tier: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

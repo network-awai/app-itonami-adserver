@@ -1,1 +1,1 @@
-export { AdServerGovernedArtifact } from './interfaces/AdServerGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';

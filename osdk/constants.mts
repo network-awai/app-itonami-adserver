@@ -1,38 +1,75 @@
-export const ONTOLOGY_RID = "ri.ontology.itonami.ontology.app-itonami-adserver" as const;
-export const ONTOLOGY_API_NAME = "app-itonami-adserver" as const;
-export const ONTOLOGY_DISPLAY_NAME =
-  "Awai Itonami AdServer Campaign Registry, Catalog & Growth Evidence Ontology" as const;
-
-export const ADSERVER_VERSION = "0.1.0" as const;
-export const CAMPAIGNS_SCHEMA = "awai.adserver.campaigns.v1" as const;
-export const CATALOG_SCHEMA = "awai.adserver.catalog.v1" as const;
-export const PROFILE_SCHEMA_V1 = "cloud.itonami.profile.v1" as const;
+export const REPO_FULL_NAME = "network-awai/app-itonami-adserver" as const;
+export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-itonami-adserver-v1" as const;
+export const ONTOLOGY_NAMESPACE = "network.awai.itonamiadserver" as const;
+export const ONTOLOGY_API_NAME = "networkAwaiAppItonamiAdserver" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Itonami Ad Server Ontology" as const;
+export const ONTOLOGY_SUMMARY = "First-party ad-server ontology modelling campaigns, creatives, placements, billing, and on-chain settlement for the x402 USDC ad network." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "itonamiAdserverToRepositoryAnchor",
+    "fromObject": "Campaign",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "itonamiAdserverToCanonicalParent",
+    "fromObject": "Campaign",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 61 as const;
+export const SDK_PACKAGE_NAME = "@itonami/itonami-adserver-osdk/1" as const;
+export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
+export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
+export const RESERVED_YATAVERSE_PORT = 8788 as const;
 
 export const EXECUTION_MODES = ["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"] as const;
 export type ExecutionMode = (typeof EXECUTION_MODES)[number];
 
-export const OPERATION_STATUSES = ["validated", "planned", "verified", "rejected"] as const;
-export type OperationStatus = (typeof OPERATION_STATUSES)[number];
+export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"] as const;
+export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
-export const EXECUTION_PLANES = ["awai-vm-linux", "local-node24"] as const;
-export type ExecutionPlane = (typeof EXECUTION_PLANES)[number];
-
-export const PLACEMENT_TIERS = ["general", "adult", "house-only"] as const;
-export type PlacementTier = (typeof PLACEMENT_TIERS)[number];
-
-export const BILLING_RAILS = ["usdc-base-x402"] as const;
-export type BillingRail = (typeof BILLING_RAILS)[number];
-
-export const EVIDENCE_STATUSES = ["measured", "refused-observer-failed", "refused-evidence-floor"] as const;
-export type EvidenceStatus = (typeof EVIDENCE_STATUSES)[number];
-
-export const GREEN_CROSS_POLICY = {
-  adr: "ADR-2608130100",
-  credentialCardAdr: "ADR-0093",
-  egressPermitted: false,
-  keychainProhibited: true,
-  reservedPort: 8788,
-  unmeasuredMustBeNull: true,
-  refuseOnZeroMeasure: true,
-  zeroShellAndMjs: true,
+export const OBJECT_TYPE_PRIMARY_KEYS = {
+  "Campaign": "entityId",
+  "Creative": "entityId",
+  "PlacementSlot": "entityId",
+  "BillingEvent": "entityId",
+  "TopUpTransaction": "entityId",
+  "HouseAd": "entityId"
 } as const;
+export const ACTION_BINDINGS = {
+  "activate-campaign": {
+    "objectType": "Campaign",
+    "primaryKey": "entityId"
+  },
+  "pause-campaign": {
+    "objectType": "Campaign",
+    "primaryKey": "entityId"
+  },
+  "verify-topup-transaction": {
+    "objectType": "TopUpTransaction",
+    "primaryKey": "entityId"
+  },
+  "record-billing-event": {
+    "objectType": "BillingEvent",
+    "primaryKey": "entityId"
+  },
+  "approve-creative": {
+    "objectType": "Creative",
+    "primaryKey": "entityId"
+  },
+  "deactivate-placement-slot": {
+    "objectType": "PlacementSlot",
+    "primaryKey": "entityId"
+  }
+} as const;
+export type ActionApiName = keyof typeof ACTION_BINDINGS;
