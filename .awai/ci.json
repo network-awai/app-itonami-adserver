@@ -1,0 +1,22 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-clj24:20261216",
+  "jobs": [
+    {
+      "id": "cljk-parse",
+      "steps": [
+        {
+          "id": "install-babashka",
+          "run": "curl -fsSL https://raw.githubusercontent.com/babashka/babashka/master/install | bash -s -- --version 1.12.218"
+        },
+        {
+          "id": "parse-every-.cljk-file-balanced-parens-readable",
+          "run": "set -euo pipefail\nfiles=$(find . -name '*.cljk' | sort)\nif [ -z \"$files\" ]; then\n  echo \"ERROR: no .cljk files found\"\n  exit 1\nfi\necho \"$files\"\nfor f in $files; do\n  echo \"Checking $f\"\n  bb -e '(binding [*read-eval* false *default-data-reader-fn* (fn [tag v] v)] (let [r (java.io.PushbackReader. (java.io.FileReader. (first *command-line-args*)))] (loop [] (let [v (read {:eof ::eof} r)] (when (not= v ::eof) (recur))))))' \"$f\"\ndone\necho \"All .cljk files parse.\""
+        }
+      ],
+      "install": [
+        "for f in $(git ls-files 'deps.edn' '*/deps.edn' | grep -v node_modules); do d=$(dirname \"$f\"); (cd \"$d\" && { clojure -P || echo \"awai-ci: base prefetch skipped in $d\"; } && for a in $(bb -e '(->> (clojure.edn/read-string (slurp \"deps.edn\")) :aliases keys (map #(subs (str %) 1)) (clojure.string/join \" \") println)'); do clojure -P -M:$a || echo \"awai-ci: prefetch of alias $a skipped in $d\"; done); done; for f in $(git ls-files 'bb.edn' '*/bb.edn' | grep -v node_modules); do (cd \"$(dirname \"$f\")\" && { bb prepare || echo \"awai-ci: bb prepare skipped\"; }); done"
+      ]
+    }
+  ]
+}
