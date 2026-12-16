@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-itonami-adserver
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.itonamiadserver.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "network-awai/app-itonami-adserver")
+  (:iri-base "https://itonami.cloud/ns/itonami-adserver#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :itonami-adserver/Campaign
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-adserver/entityId)
+    (:required [:itonami-adserver/entityId :itonami-adserver/advertiserId :itonami-adserver/status :itonami-adserver/bidModel :itonami-adserver/bidAmountUsd :itonami-adserver/budgetMicroUsdc :itonami-adserver/targetingTier])
+    (:invariant "A campaign may only transition to active when budgetMicroUsdc > 0 and all linked creatives have reviewStatus approved.")
+    (:meaning "governor"))
+
+  (class :itonami-adserver/Creative
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-adserver/entityId)
+    (:required [:itonami-adserver/entityId :itonami-adserver/campaignId :itonami-adserver/format :itonami-adserver/assetUrl :itonami-adserver/widthPx :itonami-adserver/heightPx :itonami-adserver/isActive])
+    (:invariant "Total chargeMicroUsdc across all BillingEvents for a campaign must never exceed the campaign's budgetMicroUsdc.")
+    (:meaning "ledger"))
+
+  (class :itonami-adserver/PlacementSlot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-adserver/entityId)
+    (:required [:itonami-adserver/entityId :itonami-adserver/publisherId :itonami-adserver/slotName :itonami-adserver/tier :itonami-adserver/geoRegion :itonami-adserver/maxImpressionsPerHour :itonami-adserver/isActive])
+    (:invariant "A TopUpTransaction is verified only when verificationStatus is verified and chainId matches the configured Base RPC endpoint.")
+    (:meaning "verifier"))
+
+  (class :itonami-adserver/BillingEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-adserver/entityId)
+    (:required [:itonami-adserver/entityId :itonami-adserver/campaignId :itonami-adserver/eventKind :itonami-adserver/chargeMicroUsdc :itonami-adserver/placementSlotId :itonami-adserver/occurredAt :itonami-adserver/isVerified])
+    (:invariant "For each /serve request, exactly one outcome is produced: either a paid campaign creative or a HouseAd fallback, never both.")
+    (:meaning "resolver"))
+
+  (class :itonami-adserver/TopUpTransaction
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-adserver/entityId)
+    (:required [:itonami-adserver/entityId :itonami-adserver/advertiserId :itonami-adserver/txHash :itonami-adserver/amountMicroUsdc :itonami-adserver/verificationStatus :itonami-adserver/verifiedAt :itonami-adserver/chainId])
+    (:invariant "The count of BillingEvents linked to a PlacementSlot within any rolling hour must not exceed maxImpressionsPerHour.")
+    (:meaning "limiter"))
+
+  (class :itonami-adserver/HouseAd
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-adserver/entityId)
+    (:required [:itonami-adserver/entityId :itonami-adserver/creativeUrl :itonami-adserver/format :itonami-adserver/isActive :itonami-adserver/fallbackPriority :itonami-adserver/lastServedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A first-party promotional ad served when no paid campaign wins the auction."))
+
+  (relation :itonami-adserver/campaignHasCreative
+    (:from :itonami-adserver/Campaign)
+    (:to :itonami-adserver/Creative)
+    (:foreign-key :itonami-adserver/entityId))
+
+  (relation :itonami-adserver/campaignHasBillingEvent
+    (:from :itonami-adserver/Campaign)
+    (:to :itonami-adserver/BillingEvent)
+    (:foreign-key :itonami-adserver/entityId))
+
+  (relation :itonami-adserver/billingEventOccuredAtSlot
+    (:from :itonami-adserver/BillingEvent)
+    (:to :itonami-adserver/PlacementSlot)
+    (:foreign-key :itonami-adserver/entityId))
+
+  (relation :itonami-adserver/topUpFundsCampaign
+    (:from :itonami-adserver/TopUpTransaction)
+    (:to :itonami-adserver/Campaign)
+    (:foreign-key :itonami-adserver/entityId))
+
+  (relation :itonami-adserver/placementSlotServesHouseAd
+    (:from :itonami-adserver/PlacementSlot)
+    (:to :itonami-adserver/HouseAd)
+    (:foreign-key :itonami-adserver/entityId))
+
+  (cross-relation :itonami-adserver/itonamiAdserverToRepositoryAnchor
+    (:from :itonami-adserver/Campaign)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-adserver/repositoryAnchorId))
+
+  (cross-relation :itonami-adserver/itonamiAdserverToCanonicalParent
+    (:from :itonami-adserver/Campaign)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-adserver/canonicalTargetId))
+
+  (action :itonami-adserver/activate-campaign
+    (:target :itonami-adserver/Campaign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a campaign from paused or draft status to active, enabling auction participation."))
+
+  (action :itonami-adserver/pause-campaign
+    (:target :itonami-adserver/Campaign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Halt a campaign's auction participation without consuming remaining budget."))
+
+  (action :itonami-adserver/verify-topup-transaction
+    (:target :itonami-adserver/TopUpTransaction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirm on-chain verification of an x402 USDC deposit via treasury RPC."))
+
+  (action :itonami-adserver/record-billing-event
+    (:target :itonami-adserver/BillingEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an impression or click event and accrue the charge against the campaign budget."))
+
+  (action :itonami-adserver/approve-creative
+    (:target :itonami-adserver/Creative)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a creative as approved for serving after review pipeline completion."))
+
+  (action :itonami-adserver/deactivate-placement-slot
+    (:target :itonami-adserver/PlacementSlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Disable a placement slot from serving ad requests."))
+
+)

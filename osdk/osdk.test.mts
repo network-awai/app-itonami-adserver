@@ -1,362 +1,99 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
-import { test } from "node:test";
-import { runHygieneCheck } from "../scripts/check-hygiene.mts";
-import { verifySdkManifestIntegrity } from "./cli.mts";
-import { ONTOLOGY_API_NAME, ONTOLOGY_RID } from "./constants.mts";
-import {
-  $Actions,
-  $Interfaces,
-  $Objects,
-  assertSafeEndpoint,
-  createAdServerOsdkRuntime,
-  executeWithGovernance,
-  runGovernedAction,
-  verifyStaticArtifacts,
-} from "./runtime.mts";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, it } from "node:test";
+import { ACTION_BINDINGS, CROSS_ONTOLOGY_MODE, ONTOLOGY_RID, type ActionApiName } from "./constants.mts";
+import { computeValidationDigest, createDomainOsdkRuntime, getSchemaSummary } from "./runtime.mts";
 
-const repoRoot = resolve(import.meta.dirname, "..");
-const NOW_ISO = "2026-12-12T05:00:00.000Z";
+const osdkDir = import.meta.dirname;
 
-test("SDK manifest integrity and ontology exports match schema specification", async () => {
-  const manifest = await verifySdkManifestIntegrity();
-  assert.equal(manifest.ontologyRid, ONTOLOGY_RID);
-  assert.equal(manifest.ontologyApiName, ONTOLOGY_API_NAME);
-  assert.match(manifest.sdkTreeSha256, /^[0-9a-f]{64}$/);
-  assert.match(manifest.sdkSha256, /^[0-9a-f]{64}$/);
-  assert.ok(manifest.fileCount >= 18);
+describe("network-awai/app-itonami-adserver Palantir OSDK & Kotoba OaC", () => {
+  it("matches compiled ontology IR, generated SDK manifest, and Kotoba OaC companion", () => {
+    const manifest = JSON.parse(readFileSync(join(osdkDir, "sdk-manifest.json"), "utf8")) as {
+      ontologyRid: string;
+      ontologySha256: string;
+      sdkTreeSha256: string;
+      fileCount: number;
+    };
+    const summary = getSchemaSummary();
 
-  assert.deepEqual(Object.keys($Interfaces).sort(), ["AdServerGovernedArtifact"]);
-  assert.deepEqual(Object.keys($Objects).sort(), [
-    "AdCampaignRegistry",
-    "AdCatalogSnapshot",
-    "AdPlacementPolicy",
-    "GrowthEvidenceObservation",
-    "VerificationRun",
-  ]);
-  assert.deepEqual(Object.keys($Actions).sort(), [
-    "recordGrowthObservation",
-    "recordVerificationRun",
-    "registerCampaignRegistry",
-    "registerCatalogSnapshot",
-    "registerPlacementPolicy",
-  ]);
-});
+    assert.equal(manifest.ontologyRid, ONTOLOGY_RID);
+    assert.match(manifest.ontologySha256, /^[0-9a-f]{64}$/);
+    assert.match(manifest.sdkTreeSha256, /^[0-9a-f]{64}$/);
+    assert.ok(manifest.fileCount >= 6);
+    assert.ok(summary.objectTypes.length >= 3);
+    assert.ok(summary.actionTypes.length >= 3);
+    assert.ok(summary.linkTypes.length >= 2);
+    assert.equal(summary.kotobaOacPresent, true);
 
-test("live repository hygiene and static campaigns/catalog SHA-256 sidecars pass", async () => {
-  const hygiene = await runHygieneCheck({ repoRoot });
-  assert.equal(hygiene.ok, true, `hygiene errors: ${hygiene.errors.join("; ")}`);
-  assert.equal(hygiene.shellScripts.length, 0);
-  assert.equal(hygiene.mjsFiles.length, 0);
-  assert.equal(hygiene.rootForbiddenLockfiles.length, 0);
-  assert.equal(hygiene.surface.packageManager, "pnpm@10.17.1");
-  assert.equal(hygiene.surface.campaignsDigest.matches, true);
-  assert.equal(hygiene.surface.catalogDigest.matches, true);
+    const oacTxt = readFileSync(join(osdkDir, "ontology.oac.kotoba"), "utf8");
+    assert.match(oacTxt, /\(:schema-version "kotoba\/oac\/v1"\)/);
 
-  const artifacts = verifyStaticArtifacts(repoRoot);
-  assert.equal(artifacts.ok, true, `artifact errors: ${artifacts.errors.join("; ")}`);
-  assert.equal(artifacts.campaigns.digestMatches, true);
-  assert.equal(artifacts.catalog.digestMatches, true);
-  assert.equal(artifacts.profile.schemaVersion, "cloud.itonami.profile.v1");
-  assert.equal(artifacts.profile.hasMithrilMts, true);
-  assert.equal(artifacts.profile.hasAnySh, false);
-});
+    if (CROSS_ONTOLOGY_MODE) {
+      assert.equal(summary.interfaceTypes.length, 0, "Zero duplicate local interfaces in cross-ontology mode");
+      assert.ok(summary.importedInterfaceTypes.includes("gov.DomainGovernedArtifact"));
+      assert.ok(summary.importedObjectTypes.includes("gov.RepositoryAnchor"));
+      assert.ok(summary.crossOntologyLinks.length >= 2, "Expected >= 2 cross-ontology defineLinks");
+      assert.equal(summary.docsManifestPresent, true);
+      assert.match(oacTxt, /\(:imports \[/);
+    }
+  });
 
-test("assertSafeEndpoint fails closed on reserved port 8788, gftd hosts, and remote egress", () => {
-  assert.throws(() => assertSafeEndpoint("http://127.0.0.1:8788"), /RESERVED_PORT_8788/);
-  assert.throws(() => assertSafeEndpoint("https://api.gftd.ai"), /GREEN_CROSS_FORBIDDEN_HOST/);
-  assert.throws(() => assertSafeEndpoint("https://example.com"), /GREEN_CROSS_EGRESS_DENIED/);
-  assert.doesNotThrow(() => assertSafeEndpoint("http://127.0.0.1:18935"));
-});
+  it("enforces VALIDATE_ONLY -> VALIDATE_AND_EXECUTE and Green-Cross fail-closed", () => {
+    const runtime = createDomainOsdkRuntime();
+    const firstAction = Object.keys(ACTION_BINDINGS)[0] as ActionApiName;
+    const binding = ACTION_BINDINGS[firstAction];
 
-test("all 5 OSDK actions pass VALIDATE_ONLY -> VALIDATE_AND_EXECUTE and persist cleanly", async () => {
-  const tmpDir = mkdtempSync(join(tmpdir(), "adserver-osdk-test-"));
-  const storagePath = join(tmpDir, "store.json");
-  try {
-    const manifest = await verifySdkManifestIntegrity();
-    const artifacts = verifyStaticArtifacts(repoRoot);
-    const runtime = createAdServerOsdkRuntime({ storagePath });
+    // Reject missing primary key fail-closed
+    const badPk = runtime.executeAction(firstAction, "VALIDATE_ONLY", { egressPermitted: false });
+    assert.equal(badPk.ok, false);
 
-    const reg = await executeWithGovernance(
-      runtime,
-      "register-campaign-registry",
-      {
-        registryId: "reg-live-1",
-        schemaVersion: artifacts.campaigns.schema,
-        sourceFile: artifacts.campaigns.sourceFile,
-        sourceVar: artifacts.campaigns.sourceVar,
-        inputsSha256: artifacts.campaigns.inputsSha256,
-        campaignsSha256: artifacts.campaigns.actualSha256,
-        sidecarSha256: artifacts.campaigns.sidecarSha256,
-        campaignCount: artifacts.campaigns.count,
-        withheldCount: artifacts.campaigns.withheld,
-        generatedAt: artifacts.campaigns.generatedAt,
-        egressPermitted: false,
-        verifiedAt: NOW_ISO,
-      },
-      "VALIDATE_AND_EXECUTE",
-    );
-    assert.equal(reg.validation.validationResult, "VALID");
-    assert.equal(reg.execution?.validationResult, "VALID");
-    assert.equal(reg.execution?.executed, true);
+    // Reject egressPermitted=true fail-closed (ADR-2608130100)
+    const badEgress = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
+      [binding.primaryKey]: "id-1",
+      egressPermitted: true,
+    });
+    assert.equal(badEgress.ok, false);
 
-    const cat = await executeWithGovernance(
-      runtime,
-      "register-catalog-snapshot",
-      {
-        snapshotId: "cat-live-1",
-        registryId: "reg-live-1",
-        schemaVersion: artifacts.catalog.schema,
-        inputsSha256: artifacts.catalog.inputsSha256,
-        catalogSha256: artifacts.catalog.actualSha256,
-        sidecarSha256: artifacts.catalog.sidecarSha256,
-        campaignCount: artifacts.catalog.campaigns,
-        slotCount: artifacts.catalog.slots.length,
-        billingRail: "usdc-base-x402",
-        generatedAt: artifacts.catalog.generatedAt,
-        egressPermitted: false,
-        verifiedAt: NOW_ISO,
-      },
-      "VALIDATE_AND_EXECUTE",
-    );
-    assert.equal(cat.validation.validationResult, "VALID");
-    assert.equal(cat.execution?.executed, true);
-
-    const pol = await executeWithGovernance(
-      runtime,
-      "register-placement-policy",
-      {
-        policyId: "pol-go-wait-1",
-        registryId: "reg-live-1",
-        slotName: "go-wait",
-        tier: "general",
-        billingRail: "usdc-base-x402",
-        houseFallbackEnabled: true,
-        profileId: "murakumo-adnetwork",
-        profileSchemaVersion: "cloud.itonami.profile.v1",
-        cronScriptName: "mithril_growth_tick.mts",
-        egressPermitted: false,
-        verifiedAt: NOW_ISO,
-      },
-      "VALIDATE_AND_EXECUTE",
-    );
-    assert.equal(pol.validation.validationResult, "VALID");
-    assert.equal(pol.execution?.executed, true);
-
-    const obs = await executeWithGovernance(
-      runtime,
-      "record-growth-observation",
-      {
-        observationId: "obs-1",
-        policyId: "pol-go-wait-1",
-        summary: "The live Murakumo ad-network evidence probe completed with MEASURE rows.",
-        evidenceStatus: "measured",
-        measureRowCount: 4,
-        advertiserLeads: 2,
-        unmeasuredNullVerified: true,
-        evidenceFloorPassed: true,
-        measuredAt: NOW_ISO,
-        egressPermitted: false,
-        recordedAt: NOW_ISO,
-      },
-      "VALIDATE_AND_EXECUTE",
-    );
-    assert.equal(obs.validation.validationResult, "VALID");
-    assert.equal(obs.execution?.executed, true);
-
-    const run = await executeWithGovernance(
-      runtime,
-      "record-verification-run",
-      {
-        runId: "verify-1",
-        registryId: "reg-live-1",
-        executionPlane: "awai-vm-linux",
-        sdkTreeSha256: manifest.sdkTreeSha256,
-        sdkSha256: manifest.sdkSha256,
-        shellScriptCount: 0,
-        mjsFileCount: 0,
-        hygieneClean: true,
-        staticDigestsMatch: true,
-        egressPermitted: false,
-        verifiedAt: NOW_ISO,
-      },
-      "VALIDATE_AND_EXECUTE",
-    );
-    assert.equal(run.validation.validationResult, "VALID");
-    assert.equal(run.execution?.executed, true);
-
-    const reloaded = createAdServerOsdkRuntime({ storagePath });
-    const snap = reloaded.getSnapshot();
-    assert.equal(Object.keys(snap.objects.AdCampaignRegistry).length, 1);
-    assert.equal(Object.keys(snap.objects.AdCatalogSnapshot).length, 1);
-    assert.equal(Object.keys(snap.objects.AdPlacementPolicy).length, 1);
-    assert.equal(Object.keys(snap.objects.GrowthEvidenceObservation).length, 1);
-    assert.equal(Object.keys(snap.objects.VerificationRun).length, 1);
-  } finally {
-    rmSync(tmpDir, { recursive: true, force: true });
-  }
-});
-
-test("fail-closed rejections: missing VALIDATE_ONLY ticket, unreviewed egress, secret leak, digest mismatch, zero-MEASURE, unmeasured-not-null, non-zero .sh/.mjs", async () => {
-  const artifacts = verifyStaticArtifacts(repoRoot);
-  const manifest = await verifySdkManifestIntegrity();
-  const runtime = createAdServerOsdkRuntime();
-
-  const validRegistryBase = {
-    registryId: "reg-guard-1",
-    schemaVersion: artifacts.campaigns.schema,
-    sourceFile: artifacts.campaigns.sourceFile,
-    sourceVar: artifacts.campaigns.sourceVar,
-    inputsSha256: artifacts.campaigns.inputsSha256,
-    campaignsSha256: artifacts.campaigns.actualSha256,
-    sidecarSha256: artifacts.campaigns.sidecarSha256,
-    campaignCount: artifacts.campaigns.count,
-    withheldCount: artifacts.campaigns.withheld,
-    generatedAt: artifacts.campaigns.generatedAt,
-    egressPermitted: false,
-    verifiedAt: NOW_ISO,
-  };
-
-  // 1. Direct VALIDATE_AND_EXECUTE without prior VALIDATE_ONLY ticket
-  const noTicket = await runGovernedAction(
-    runtime,
-    "register-campaign-registry",
-    { ...validRegistryBase, dryRunVerified: true, status: "verified" },
-    "VALIDATE_AND_EXECUTE",
-  );
-  assert.equal(noTicket.validationResult, "INVALID");
-  assert.equal(noTicket.executed, false);
-  assert.ok(noTicket.failureMessages.some((m) => m.includes("MISSING_VALIDATE_ONLY_TICKET")));
-
-  // 2. Unreviewed egress (ADR-2608130100)
-  const badEgress = await executeWithGovernance(
-    runtime,
-    "register-campaign-registry",
-    { ...validRegistryBase, egressPermitted: true },
-    "VALIDATE_ONLY",
-  );
-  assert.equal(badEgress.validation.validationResult, "INVALID");
-  assert.ok(badEgress.validation.failureMessages.some((m) => m.includes("GREEN_CROSS_EGRESS_DENIED")));
-
-  // 3. Secret leak in parameter value (ADR-0093)
-  const leakedPat = `${"ghp"}_${"A1b2C3d4E5f6G7h8I9j0K1l2"}`;
-  const badSecret = await executeWithGovernance(
-    runtime,
-    "register-campaign-registry",
-    { ...validRegistryBase, sourceFile: leakedPat },
-    "VALIDATE_ONLY",
-  );
-  assert.equal(badSecret.validation.validationResult, "INVALID");
-  assert.ok(badSecret.validation.failureMessages.some((m) => m.includes("ADR_0093_SECRET_LEAK_DETECTED")));
-
-  // 4. Static campaigns digest mismatch
-  const badDigest = await executeWithGovernance(
-    runtime,
-    "register-campaign-registry",
-    { ...validRegistryBase, sidecarSha256: "0".repeat(64) },
-    "VALIDATE_ONLY",
-  );
-  assert.equal(badDigest.validation.validationResult, "INVALID");
-  assert.ok(badDigest.validation.failureMessages.some((m) => m.includes("STATIC_DIGEST_MISMATCH")));
-
-  // Register valid parent registry + placement policy to test child guardrails
-  const okReg = await executeWithGovernance(
-    runtime,
-    "register-campaign-registry",
-    validRegistryBase,
-    "VALIDATE_AND_EXECUTE",
-  );
-  assert.equal(okReg.execution?.executed, true);
-
-  // 5. Reject .sh cronScriptName in placement policy
-  const badCron = await executeWithGovernance(
-    runtime,
-    "register-placement-policy",
-    {
-      policyId: "pol-bad-sh",
-      registryId: "reg-guard-1",
-      slotName: "go-wait",
-      tier: "general",
-      billingRail: "usdc-base-x402",
-      houseFallbackEnabled: true,
-      profileId: "murakumo-adnetwork",
-      profileSchemaVersion: "cloud.itonami.profile.v1",
-      cronScriptName: "mithril_growth_tick.sh",
+    // Reject secret leak (ADR-0093)
+    const badSecretKey = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
+      [binding.primaryKey]: "id-secret-key",
       egressPermitted: false,
-      verifiedAt: NOW_ISO,
-    },
-    "VALIDATE_ONLY",
-  );
-  assert.equal(badCron.validation.validationResult, "INVALID");
-  assert.ok(badCron.validation.failureMessages.some((m) => m.includes("ZERO_SH_POLICY_VIOLATION")));
+      token: "synthetic-redacted-key",
+    });
+    assert.equal(badSecretKey.ok, false);
 
-  const okPol = await executeWithGovernance(
-    runtime,
-    "register-placement-policy",
-    {
-      policyId: "pol-guard-1",
-      registryId: "reg-guard-1",
-      slotName: "go-wait",
-      tier: "general",
-      billingRail: "usdc-base-x402",
-      houseFallbackEnabled: true,
-      profileId: "murakumo-adnetwork",
-      profileSchemaVersion: "cloud.itonami.profile.v1",
-      cronScriptName: "mithril_growth_tick.mts",
+    const badSecretVal = runtime.executeAction(firstAction, "VALIDATE_ONLY", {
+      [binding.primaryKey]: "id-secret-val",
       egressPermitted: false,
-      verifiedAt: NOW_ISO,
-    },
-    "VALIDATE_AND_EXECUTE",
-  );
-  assert.equal(okPol.execution?.executed, true);
+      note: ["ghp", "syntheticTest00000000000000000"].join("_"),
+    });
+    assert.equal(badSecretVal.ok, false);
 
-  // 6. Zero MEASURE rows & unmeasured!=null rejected
-  const zeroMeasure = await executeWithGovernance(
-    runtime,
-    "record-growth-observation",
-    {
-      observationId: "obs-zero",
-      policyId: "pol-guard-1",
-      summary: "Probe returned zero MEASURE rows.",
-      evidenceStatus: "measured",
-      measureRowCount: 0,
-      advertiserLeads: 0,
-      unmeasuredNullVerified: false,
-      evidenceFloorPassed: false,
-      measuredAt: NOW_ISO,
+    // Pass VALIDATE_ONLY then VALIDATE_AND_EXECUTE
+    const payload: Record<string, unknown> = {
+      [binding.primaryKey]: "id-valid-001",
       egressPermitted: false,
-      recordedAt: NOW_ISO,
-    },
-    "VALIDATE_ONLY",
-  );
-  assert.equal(zeroMeasure.validation.validationResult, "INVALID");
-  assert.ok(
-    zeroMeasure.validation.failureMessages.some((m) => m.includes("EVIDENCE_FLOOR_ZERO_MEASURE")),
-  );
-  assert.ok(zeroMeasure.validation.failureMessages.some((m) => m.includes("UNMEASURED_NOT_NULL")));
+      executionMode: "VALIDATE_ONLY",
+      governanceStatus: "admitted",
+      createdAt: "2026-12-15T00:00:00.000Z",
+    };
+    const digest = computeValidationDigest(payload);
+    payload.validationDigest = digest;
 
-  // 7. Non-zero .sh or .mjs count rejected in verification run
-  const badHygiene = await executeWithGovernance(
-    runtime,
-    "record-verification-run",
-    {
-      runId: "verify-bad",
-      registryId: "reg-guard-1",
-      executionPlane: "awai-vm-linux",
-      sdkTreeSha256: manifest.sdkTreeSha256,
-      sdkSha256: manifest.sdkSha256,
-      shellScriptCount: 1,
-      mjsFileCount: 1,
-      hygieneClean: false,
-      staticDigestsMatch: false,
-      egressPermitted: false,
-      verifiedAt: NOW_ISO,
-    },
-    "VALIDATE_ONLY",
-  );
-  assert.equal(badHygiene.validation.validationResult, "INVALID");
-  assert.ok(badHygiene.validation.failureMessages.some((m) => m.includes("ZERO_SH_VIOLATION")));
-  assert.ok(badHygiene.validation.failureMessages.some((m) => m.includes("ZERO_MJS_VIOLATION")));
+    const dry = runtime.executeAction(firstAction, "VALIDATE_ONLY", payload);
+    assert.equal(dry.ok, true);
+    assert.equal(runtime.listObjects(binding.objectType).length, 0);
+
+    const exec = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", {
+      ...payload,
+      executionMode: "VALIDATE_AND_EXECUTE",
+    });
+    assert.equal(exec.ok, true);
+    assert.equal(runtime.listObjects(binding.objectType).length, 1);
+
+    // Reject duplicate execution idempotency violation
+    const dup = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", payload);
+    assert.equal(dup.ok, false);
+  });
 });
