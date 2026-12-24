@@ -10,7 +10,7 @@
   "scripts": {
     "cljk": "kbb --backend sci scripts/cljk-mirror.cljk",
     "embed": "python3 scripts/embed_static_json.py",
-    "build": "pnpm run embed && pnpm run cljk && kbb -M:cljs:mirror -m shadow.cljs.devtools.cli release worker",
+    "build": "pnpm run check:sponsors && pnpm run embed && pnpm run cljk && kbb -M:cljs:mirror -m shadow.cljs.devtools.cli release worker",
     "test": "kbb --backend sci --classpath src:test test/run_portable.cljk && pnpm run cljk && kbb -M:cljs:mirror -m shadow.cljs.devtools.cli compile test && node dist/test/test.cjs && kbb --backend sci test/worker_http_test.cljk",
     "deploy": "pnpm run build && wrangler deploy",
     "hygiene": "node scripts/check-hygiene.mts",
@@ -20,6 +20,7 @@
     "osdk:cli": "pnpm run osdk:build-sdk && node osdk/cli.mts",
     "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/osdk.test.mts",
     "test:mithril-tick": "node --test test/mithril-growth-tick.test.mts",
+    "check:sponsors": "node --test test/sponsor-placements.test.mts && node scripts/sponsor-placements.mts check",
     "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
     "check:osdk": "pnpm run hygiene && pnpm run osdk:verify-sdk && pnpm run typecheck && node osdk/cli.mts validate && pnpm run osdk:test && pnpm run test:mithril-tick"
   },
