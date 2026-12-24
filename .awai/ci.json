@@ -1,6 +1,6 @@
 {
   "schema": "awai-repo-ci.v1",
-  "image": "awai-ci-clj24:20261216",
+  "image": "awai-ci-clj24:20261217",
   "jobs": [
     {
       "id": "cljk-parse",
