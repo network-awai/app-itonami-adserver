@@ -16,6 +16,8 @@
   "include": [
     "osdk/**/*.mts",
     "scripts/check-hygiene.mts",
+    "scripts/sponsor-placements.mts",
+    "test/sponsor-placements.test.mts",
     "hermes/profiles/murakumo-adnetwork/scripts/mithril_growth_tick.mts",
     "test/mithril-growth-tick.test.mts"
   ]

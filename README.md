@@ -75,6 +75,27 @@ with the same body, so the puller keeps working; it migrates to the static
 `campaigns.json` URL above in a separate PR. Only after that migration may
 these routes return 410.
 
+## Fixed-price sponsor placements
+
+An ad is shown only when [`sponsors/placements.json`](sponsors/placements.json) has a record for it.
+The build stops when an active campaign has no record, or differs from it.
+
+A record needs two things:
+
+1. **An approved review** in the [public review log](https://murakumo.cloud/advertise/review/events.json),
+   for exactly this advertiser, text and link. A review says the text may be shown. It is not a price agreement.
+2. **The owner's approval of the terms**: slot, period, fixed price and prepayment. The approval names the
+   digest of these terms, so it does not cover any other price or period.
+
+To add one:
+
+```sh
+node scripts/sponsor-placements.mts terms placement.json          # the digest the owner approves
+node scripts/sponsor-placements.mts add placement.json --execute  # checks the public log, then records
+```
+
+The record is public and says what was shown, where, when and at what price. Views and clicks are not counted.
+
 ## Awai app (Koukoku)
 
 [`awai-app/`](awai-app/README.md) is the Awai app paired one-to-one with the
