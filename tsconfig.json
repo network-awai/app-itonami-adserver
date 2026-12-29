@@ -16,7 +16,9 @@
   "include": [
     "osdk/**/*.mts",
     "scripts/check-hygiene.mts",
+    "scripts/adnetwork-export-readiness.mts",
     "scripts/sponsor-placements.mts",
+    "test/adnetwork-export-readiness.test.mts",
     "test/sponsor-placements.test.mts",
     "hermes/profiles/murakumo-adnetwork/scripts/mithril_growth_tick.mts",
     "test/mithril-growth-tick.test.mts"

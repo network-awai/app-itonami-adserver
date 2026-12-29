@@ -20,9 +20,11 @@
     "osdk:cli": "pnpm run osdk:build-sdk && node osdk/cli.mts",
     "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/osdk.test.mts",
     "test:mithril-tick": "node --test test/mithril-growth-tick.test.mts",
+    "test:adnetwork-readiness": "node --test test/adnetwork-export-readiness.test.mts",
+    "check:adnetwork-readiness": "node --test test/adnetwork-export-readiness.test.mts && node scripts/adnetwork-export-readiness.mts",
     "check:sponsors": "node --test test/sponsor-placements.test.mts && node scripts/sponsor-placements.mts check",
     "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
-    "check:osdk": "pnpm run hygiene && pnpm run osdk:verify-sdk && pnpm run typecheck && node osdk/cli.mts validate && pnpm run osdk:test && pnpm run test:mithril-tick"
+    "check:osdk": "pnpm run hygiene && pnpm run osdk:verify-sdk && pnpm run typecheck && node osdk/cli.mts validate && pnpm run osdk:test && pnpm run test:mithril-tick && pnpm run test:adnetwork-readiness"
   },
   "dependencies": {
     "@osdk/api": "2.95.0",
